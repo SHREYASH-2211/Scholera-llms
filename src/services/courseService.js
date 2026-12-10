@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabaseClient'
 import { fetchAllPages } from '../lib/fetchAllPages'
+import { removeStorageObjects } from './storageService'
 
 export async function fetchCourses() {
   return fetchAllPages((start, end) =>
@@ -61,6 +62,34 @@ export async function updateCourse(courseId, course) {
 export async function archiveCourse(courseId) {
   const { error } = await supabase.rpc('archive_course', { p_course_id: courseId })
   if (error) throw error
+}
+
+export async function unarchiveCourse(courseId) {
+  const { error } = await supabase.rpc('unarchive_course', { p_course_id: courseId })
+  if (error) throw error
+}
+
+/** Removes stored course files while the professor still owns the course, then deletes the course row. */
+export async function deleteCourse(courseId) {
+  const materialRows = await fetchAllPages((start, end) =>
+    supabase
+      .from('materials')
+      .select('storage_path', { count: 'exact' })
+      .eq('course_id', courseId)
+      .range(start, end),
+  )
+
+  const paths = materialRows.map((row) => row.storage_path).filter(Boolean)
+  const orphanedPaths = []
+  for (let index = 0; index < paths.length; index += 100) {
+    const failed = await removeStorageObjects(paths.slice(index, index + 100))
+    orphanedPaths.push(...failed)
+  }
+
+  const { error } = await supabase.rpc('delete_course', { p_course_id: courseId })
+  if (error) throw error
+
+  return { orphanedPaths }
 }
 
 export async function getCourseEnrollmentCode(courseId) {

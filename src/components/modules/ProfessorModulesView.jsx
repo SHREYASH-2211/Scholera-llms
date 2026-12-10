@@ -32,6 +32,7 @@ export default function ProfessorModulesView() {
 
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
+  const [statusFilter, setStatusFilter] = useState('all') // all | published | draft
   const [notice, setNotice] = useState(null) // { variant, title, text }
   const [moduleForm, setModuleForm] = useState(null) // { module } | { module: null }
   const [publishTarget, setPublishTarget] = useState(null)
@@ -46,6 +47,10 @@ export default function ProfessorModulesView() {
   const orderedModules = useMemo(() => [...modules].sort((a, b) => b.week_number - a.week_number), [modules])
   const publishedCount = modules.filter((module) => module.status === 'published').length
   const draftCount = modules.length - publishedCount
+  const filteredModules = useMemo(() => {
+    if (statusFilter === 'all') return orderedModules
+    return orderedModules.filter((module) => module.status === statusFilter)
+  }, [orderedModules, statusFilter])
 
   const isSearching = query.trim() !== '' || typeFilter !== 'all'
   const searchResults = useMemo(() => (isSearching ? filterMaterials(materials, modulesById, query, typeFilter) : []), [isSearching, materials, modulesById, query, typeFilter])
@@ -218,11 +223,12 @@ export default function ProfessorModulesView() {
 
   return (
     <div>
-      <header className="mb-3 flex flex-wrap items-start justify-between gap-3">
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
         <div>
-          <h1 className="text-xl font-semibold text-ink">Modules</h1>
-          <p className="text-sm text-muted">
-            {course.code} · Week {course.current_week} of {course.total_weeks} · {pluralise(modules.length, 'module')} · {pluralise(materials.length, 'material')}
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{course.code} · {course.title}</p>
+          <h1 className="mt-0.5 text-2xl font-semibold text-ink">Modules</h1>
+          <p className="mt-0.5 text-sm tabular-nums text-muted">
+            Week {course.current_week} of {course.total_weeks} · {pluralise(modules.length, 'module')} · {pluralise(materials.length, 'material')}
             {modules.length > 0 && ` · ${publishedCount} published, ${draftCount} draft`}
           </p>
         </div>
@@ -232,16 +238,58 @@ export default function ProfessorModulesView() {
       </header>
 
       {modules.length > 0 && (
-        <div className="-mx-4 border-b border-line bg-surface px-4 py-2 sm:-mx-6 sm:px-6 lg:sticky lg:top-0 lg:z-20">
-          <MaterialToolbar query={query} onQueryChange={setQuery} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter} typeCounts={typeCounts} placeholder="Search all materials" />
+        <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-surface px-4 py-2.5 sm:-mx-6 sm:px-6 lg:top-0">
+          <MaterialToolbar query={query} onQueryChange={setQuery} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter} typeCounts={typeCounts} placeholder="Search all materials or modules" />
           {!isSearching && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Button size="sm" icon={ChevronsUpDown} onClick={() => expandAll(modules.map((module) => module.id))}>
-                Expand all
-              </Button>
-              <Button size="sm" icon={ChevronsDownUp} onClick={collapseAll}>
-                Collapse all
-              </Button>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <div role="group" aria-label="Filter modules by status" className="flex gap-1.5">
+                {[
+                  { value: 'all', label: `All (${modules.length})` },
+                  { value: 'draft', label: `Drafts (${draftCount})` },
+                  { value: 'published', label: `Published (${publishedCount})` },
+                ].map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={statusFilter === option.value}
+                    onClick={() => setStatusFilter(option.value)}
+                    className={`min-h-11 rounded border px-2.5 text-sm font-medium tabular-nums sm:min-h-8 sm:text-[13px] ${
+                      statusFilter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:border-navy-200 hover:bg-navy-50'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+              {orderedModules.length > 3 && (
+                <select
+                  aria-label="Jump to week"
+                  defaultValue=""
+                  onChange={(event) => {
+                    if (event.target.value) {
+                      setStatusFilter('all')
+                      showModule(event.target.value)
+                      event.target.value = ''
+                    }
+                  }}
+                  className="min-h-11 rounded border border-line bg-white px-2.5 text-base font-medium text-ink focus:border-navy sm:min-h-8 sm:text-[13px]"
+                >
+                  <option value="">Jump to week…</option>
+                  {orderedModules.map((module) => (
+                    <option key={module.id} value={module.id}>
+                      Week {module.week_number}: {module.title} {module.status === 'draft' ? '(Draft)' : ''}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <div className="flex gap-2 sm:ml-auto">
+                <Button size="sm" icon={ChevronsUpDown} onClick={() => expandAll(filteredModules.map((module) => module.id))}>
+                  Expand all
+                </Button>
+                <Button size="sm" icon={ChevronsDownUp} onClick={collapseAll}>
+                  Collapse all
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -310,30 +358,39 @@ export default function ProfessorModulesView() {
 
         {modules.length > 0 && !isSearching && (
           <section aria-label="All modules" className="space-y-2">
-            {orderedModules.map((module) => (
-              <ProfessorModuleCard
-                key={module.id}
-                module={module}
-                materials={materialsByModule.get(module.id) ?? []}
-                isExpanded={expandedIds.has(module.id)}
-                isCurrentWeek={module.week_number === course.current_week}
-                onToggle={() => toggle(module.id)}
-                onExpand={() => expand(module.id)}
-                uploadItems={uploadQueue.items.filter((item) => item.moduleId === module.id)}
-                onAddFiles={(moduleId, files) => {
-                  expand(moduleId)
-                  uploadQueue.addFiles(moduleId, files)
-                }}
-                onRetryUpload={uploadQueue.retry}
-                onRetryEmail={uploadQueue.retryNotification}
-                onDismissUpload={uploadQueue.dismiss}
-                onEdit={() => setModuleForm({ module })}
-                onDelete={() => setDeleteTarget(module)}
-                onPublish={() => setPublishTarget(module)}
-                onUnpublish={() => setUnpublishTarget(module)}
-                actions={listActions}
-              />
-            ))}
+            {filteredModules.length === 0 ? (
+              <EmptyState
+                title={statusFilter === 'draft' ? 'No draft modules' : 'No published modules yet'}
+                action={<Button onClick={() => setStatusFilter('all')}>Show all modules</Button>}
+              >
+                {statusFilter === 'draft' ? 'All modules in this course are currently published.' : 'Publish a draft module so students can view its materials.'}
+              </EmptyState>
+            ) : (
+              filteredModules.map((module) => (
+                <ProfessorModuleCard
+                  key={module.id}
+                  module={module}
+                  materials={materialsByModule.get(module.id) ?? []}
+                  isExpanded={expandedIds.has(module.id)}
+                  isCurrentWeek={module.week_number === course.current_week}
+                  onToggle={() => toggle(module.id)}
+                  onExpand={() => expand(module.id)}
+                  uploadItems={uploadQueue.items.filter((item) => item.moduleId === module.id)}
+                  onAddFiles={(moduleId, files) => {
+                    expand(moduleId)
+                    uploadQueue.addFiles(moduleId, files)
+                  }}
+                  onRetryUpload={uploadQueue.retry}
+                  onRetryEmail={uploadQueue.retryNotification}
+                  onDismissUpload={uploadQueue.dismiss}
+                  onEdit={() => setModuleForm({ module })}
+                  onDelete={() => setDeleteTarget(module)}
+                  onPublish={() => setPublishTarget(module)}
+                  onUnpublish={() => setUnpublishTarget(module)}
+                  actions={listActions}
+                />
+              ))
+            )}
           </section>
         )}
       </div>

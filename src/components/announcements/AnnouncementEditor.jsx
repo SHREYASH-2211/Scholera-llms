@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Eye, Pencil, Save, Send, Trash2 } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Eye, Mail, Pencil, Save, Send, Trash2, Users } from 'lucide-react'
 import Banner, { Spinner } from '../ui/Feedback'
 import Button from '../ui/Button'
 import { ConfirmDialog } from '../ui/Modal'
@@ -173,25 +173,59 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
       </div>
 
       <div className="space-y-4 p-4">
+        {!isPublished && (
+          <div className="flex items-start gap-2.5 rounded border border-line bg-surface px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-ink">Delivery audience · {course.code}</p>
+              <p>
+                When published, this announcement appears on the student Announcements page and emails {studentCountLabel}.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {isPublished && !justPublished && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-surface px-3.5 py-2.5 text-xs text-muted">
+            <span className="flex items-center gap-1.5 font-medium text-ink">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+              Published on {formatDateTime(publishedAt)}
+            </span>
+            <span>Visible to all enrolled students in {course.code}</span>
+          </div>
+        )}
+
         {justPublished && (
           <Banner
             variant={emailState === 'failed' || emailState === 'none' ? 'warning' : 'success'}
-            title={emailState === 'failed' ? 'Announcement published; some emails need attention' : emailState === 'none' ? 'Announcement published; no student emails sent' : 'Announcement published'}
+            title={
+              emailState === 'sending'
+                ? 'Announcement published; sending emails…'
+                : emailState === 'failed'
+                  ? 'Announcement published; some emails need attention'
+                  : emailState === 'none'
+                    ? 'Announcement published; no student emails sent'
+                    : 'Announcement published and emails delivered'
+            }
             action={emailState === 'failed' && (
               <Button size="sm" onClick={handleRetryEmail} isLoading={emailState === 'sending'}>
                 Retry failed emails
               </Button>
             )}
           >
-            Published on {formatDateTime(publishedAt)} to {course.code}. It appears in Scholera for enrolled students.
-            {' '}
-            {emailState === 'sending'
-              ? 'Emailing enrolled students…'
-              : emailState === 'failed'
-                ? emailError
-                : emailState === 'none'
-                  ? emailResult ? describeEmailDelivery(emailResult) : emailError
-                  : emailResult ? describeEmailDelivery(emailResult) : 'Email delivery is ready.'}
+            <p>
+              Published on {formatDateTime(publishedAt)} to {course.code}. It now appears on the Announcements page for enrolled students.
+            </p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium">
+              <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {emailState === 'sending'
+                ? `Dispatching notification emails to ${studentCountLabel}…`
+                : emailState === 'failed'
+                  ? emailError
+                  : emailState === 'none'
+                    ? emailResult ? describeEmailDelivery(emailResult) : emailError
+                    : emailResult ? describeEmailDelivery(emailResult) : 'Email delivery is ready.'}
+            </p>
           </Banner>
         )}
         {publishError && publishPhase === 'idle' && !isPublished && (
@@ -258,8 +292,8 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
           <li>An email will be sent to the enrolled students’ addresses on their Scholera accounts.</li>
         </ul>
         {publishPhase === 'publishing' && (
-          <div className="mt-3">
-            <Spinner label="Publishing and emailing students…" />
+          <div className="mt-3 rounded border border-navy-200 bg-navy-50 p-3">
+            <Spinner label="Step 1 of 2: Publishing announcement and preparing student emails…" />
           </div>
         )}
       </ConfirmDialog>

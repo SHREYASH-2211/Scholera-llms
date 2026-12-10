@@ -77,34 +77,63 @@ export default function StudentModulesView() {
 
   const listActions = { ...actions, onShowInModule: showModule }
   const visibleRecent = showAllRecent ? recentMaterials : recentMaterials.slice(0, RECENT_PREVIEW_COUNT)
+  const newestFirstModules = useMemo(() => [...publishedModules].reverse(), [publishedModules])
 
   return (
     <div>
-      <header className="mb-3">
-        <h1 className="text-xl font-semibold text-ink">Modules</h1>
-        <p className="text-sm text-muted">
-          {course.code} · Week {course.current_week} of {course.total_weeks} · {pluralise(publishedModules.length, 'module')} · {pluralise(materials.length, 'file')}
+      <header className="mb-3 border-b border-line pb-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{course.code} · {course.title}</p>
+        <h1 className="mt-0.5 text-2xl font-semibold text-ink">Modules</h1>
+        <p className="mt-0.5 text-sm tabular-nums text-muted">
+          Week {course.current_week} of {course.total_weeks} · {pluralise(publishedModules.length, 'module')} · {pluralise(materials.length, 'file')}
         </p>
       </header>
 
-      <div className="-mx-4 border-b border-line bg-surface px-4 py-2 sm:sticky sm:top-14 sm:z-20 sm:-mx-6 sm:px-6 lg:top-0">
-        <MaterialToolbar query={query} onQueryChange={setQuery} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter} typeCounts={typeCounts} placeholder="Search by file name or module" />
-        {!isSearching && (
-          <div className="mt-2 flex flex-wrap gap-2">
-            {currentWeekModule && (
-              <Button size="sm" variant="primary" icon={CalendarDays} onClick={() => showModule(currentWeekModule.id)}>
-                Go to week {course.current_week}
-              </Button>
-            )}
-            <Button size="sm" icon={ChevronsUpDown} onClick={() => expandAll(publishedModules.map((module) => module.id))}>
-              Expand all
-            </Button>
-            <Button size="sm" icon={ChevronsDownUp} onClick={collapseAll}>
-              Collapse all
-            </Button>
-          </div>
-        )}
-      </div>
+      {publishedModules.length > 0 && (
+        <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-surface px-4 py-2.5 sm:-mx-6 sm:px-6 lg:top-0">
+          <MaterialToolbar query={query} onQueryChange={setQuery} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter} typeCounts={typeCounts} placeholder="Search by file name, topic, or week (e.g. Week 14)" />
+          {!isSearching && (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {currentWeekModule && (
+                <Button size="sm" variant="primary" icon={CalendarDays} onClick={() => showModule(currentWeekModule.id)}>
+                  Go to week {course.current_week}
+                </Button>
+              )}
+              {publishedModules.length > 3 && (
+                <label className="flex items-center gap-1.5 text-xs text-muted">
+                  <span className="sr-only">Jump to week</span>
+                  <select
+                    aria-label="Jump to week"
+                    defaultValue=""
+                    onChange={(event) => {
+                      if (event.target.value) {
+                        showModule(event.target.value)
+                        event.target.value = ''
+                      }
+                    }}
+                    className="min-h-11 rounded border border-line bg-white px-2.5 text-base font-medium text-ink focus:border-navy sm:min-h-8 sm:text-[13px]"
+                  >
+                    <option value="">Jump to week…</option>
+                    {newestFirstModules.map((module) => (
+                      <option key={module.id} value={module.id}>
+                        Week {module.week_number}: {module.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <div className="flex gap-2 sm:ml-auto">
+                <Button size="sm" icon={ChevronsUpDown} onClick={() => expandAll(publishedModules.map((module) => module.id))}>
+                  Expand all
+                </Button>
+                <Button size="sm" icon={ChevronsDownUp} onClick={collapseAll}>
+                  Collapse all
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {actions.downloadError && (
         <div className="mt-3">
@@ -167,7 +196,7 @@ export default function StudentModulesView() {
               </section>
             )}
             <section aria-label="All modules" className="space-y-2">
-              {[...publishedModules].reverse().map((module) => (
+              {newestFirstModules.map((module) => (
                 <StudentModuleCard
                   key={module.id}
                   module={module}

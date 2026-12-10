@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCheck, ChevronRight, Megaphone, Search, SearchX, X } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCheck, ChevronRight, Megaphone, Search, SearchX, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useCourse } from '../../context/CourseContext'
 import { markAnnouncementRead, markAnnouncementUnread, markAnnouncementsRead } from '../../services/announcementService'
@@ -59,11 +59,12 @@ export default function StudentAnnouncementsView() {
 
   return (
     <div>
-      <header className="mb-3 flex flex-wrap items-start justify-between gap-3">
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
         <div>
-          <h1 className="text-xl font-semibold text-ink">Announcements</h1>
-          <p className="text-sm text-muted">
-            {course.code} · {pluralise(published.length, 'announcement')} · {unreadCount} unread
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{course.code} · {course.title}</p>
+          <h1 className="mt-0.5 text-2xl font-semibold text-ink">Announcements</h1>
+          <p className="mt-0.5 text-sm tabular-nums text-muted">
+            {pluralise(published.length, 'announcement')} · {unreadCount} unread
           </p>
         </div>
         {unreadCount > 0 && (
@@ -74,7 +75,7 @@ export default function StudentAnnouncementsView() {
       </header>
 
       {published.length > 0 && (
-        <div className="space-y-2">
+        <div className="sticky top-14 z-20 -mx-4 space-y-2 border-b border-line bg-surface px-4 py-2.5 sm:-mx-6 sm:px-6 lg:top-0">
           <div className="relative">
             <label htmlFor="announcement-search" className="sr-only">
               Search announcements
@@ -85,7 +86,7 @@ export default function StudentAnnouncementsView() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search announcements"
+              placeholder="Search announcements by title or message"
               autoComplete="off"
               className="min-h-12 w-full rounded border border-line bg-white pl-10 pr-11 text-base text-ink placeholder:text-muted focus:border-navy sm:min-h-10 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
             />
@@ -95,7 +96,7 @@ export default function StudentAnnouncementsView() {
               </button>
             )}
           </div>
-          <div role="group" aria-label="Filter announcements" className="flex gap-2">
+          <div role="group" aria-label="Filter announcements" className="flex gap-1.5">
             {[
               { value: 'all', label: `All (${published.length})` },
               { value: 'unread', label: `Unread (${unreadCount})` },
@@ -105,7 +106,9 @@ export default function StudentAnnouncementsView() {
                 type="button"
                 aria-pressed={filter === option.value}
                 onClick={() => setFilter(option.value)}
-                className={`min-h-11 rounded border px-3 text-sm font-medium sm:min-h-8 sm:text-[13px] ${filter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:bg-navy-50'}`}
+                className={`min-h-11 rounded border px-3 text-sm font-medium tabular-nums sm:min-h-8 sm:text-[13px] ${
+                  filter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:border-navy-200 hover:bg-navy-50'
+                }`}
               >
                 {option.label}
               </button>
@@ -151,32 +154,50 @@ export default function StudentAnnouncementsView() {
           const isExpanded = expandedId === announcement.id
           const linkedModule = announcement.module_id ? modulesById.get(announcement.module_id) : null
           return (
-            <article key={announcement.id} aria-label={announcement.title} className={`rounded border border-l-4 border-line bg-white ${isRead ? 'border-l-line' : 'border-l-navy'}`}>
+            <article
+              key={announcement.id}
+              aria-label={announcement.title}
+              className={`rounded border border-l-4 bg-white ${isRead ? 'border-line border-l-line' : 'border-navy-200 border-l-navy'}`}
+            >
               <h2>
-                <button type="button" onClick={() => handleToggleExpanded(announcement)} aria-expanded={isExpanded} className="flex w-full items-start gap-3 px-3 py-3 text-left hover:bg-surface">
-                  <ChevronRight className={`mt-0.5 h-5 w-5 shrink-0 text-navy ${isExpanded ? 'rotate-90' : ''}`} aria-hidden="true" />
+                <button type="button" onClick={() => handleToggleExpanded(announcement)} aria-expanded={isExpanded} className="flex w-full items-start gap-3 px-3.5 py-3 text-left hover:bg-surface">
+                  <ChevronRight className={`mt-0.5 h-5 w-5 shrink-0 text-navy transition-transform ${isExpanded ? 'rotate-90' : ''}`} aria-hidden="true" />
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                      {isRead ? <span>Read</span> : <UnreadBadge />}
+                    <span className="flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted">
+                      {isRead ? (
+                        <span className="rounded-sm border border-line bg-surface px-1.5 py-0.5 text-[11px] font-medium text-muted">Read</span>
+                      ) : (
+                        <UnreadBadge />
+                      )}
                       <span>{formatDateTime(announcement.published_at)}</span>
+                      {linkedModule && (
+                        <span className="rounded-sm border border-navy-200 bg-navy-50 px-1.5 py-0.5 text-[11px] font-medium text-navy">
+                          Week {linkedModule.week_number}
+                        </span>
+                      )}
                     </span>
-                    <span className={`mt-1 block text-base leading-snug text-ink ${isRead ? 'font-medium' : 'font-bold'}`}>{announcement.title}</span>
+                    <span className={`mt-1.5 block text-base leading-snug text-ink ${isRead ? 'font-medium' : 'font-bold'}`}>{announcement.title}</span>
                     {!isExpanded && <span className="mt-1 line-clamp-2 block text-sm font-normal text-muted">{announcement.body}</span>}
                   </span>
                 </button>
               </h2>
               {isExpanded && (
-                <div className="border-t border-line px-3 py-3 pl-11">
+                <div className="border-t border-line px-3.5 py-3.5 pl-11">
                   <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-ink">{announcement.body}</p>
                   {linkedModule && (
-                    <p className="mt-3">
-                      <Link to={`/modules?module=${linkedModule.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded border border-navy px-3 text-sm font-medium text-navy hover:bg-navy-50 sm:min-h-9">
-                        View materials · Week {linkedModule.week_number}: {linkedModule.title}
+                    <div className="mt-3.5">
+                      <Link
+                        to={`/modules?module=${linkedModule.id}`}
+                        className="inline-flex min-h-11 items-center gap-2 rounded border border-navy-200 bg-navy-50 px-3.5 py-2 text-sm font-semibold text-navy hover:bg-navy-100 sm:min-h-10"
+                      >
+                        <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>View materials · Week {linkedModule.week_number}: {linkedModule.title}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </Link>
-                    </p>
+                    </div>
                   )}
                   {announcement.module_id && !linkedModule && <p className="mt-3 text-xs text-muted">The linked module is not currently available.</p>}
-                  <div className="mt-3">
+                  <div className="mt-3.5 flex items-center gap-2 border-t border-line pt-3">
                     <Button size="sm" onClick={() => changeReadState([announcement.id], !isRead)}>
                       {isRead ? 'Mark as unread' : 'Mark as read'}
                     </Button>
@@ -184,7 +205,7 @@ export default function StudentAnnouncementsView() {
                 </div>
               )}
               {!isExpanded && !isRead && (
-                <div className="px-3 pb-3 pl-11">
+                <div className="px-3.5 pb-3 pl-11">
                   <Button size="sm" onClick={() => changeReadState([announcement.id], true)} aria-label={`Mark "${announcement.title}" as read`}>
                     Mark as read
                   </Button>

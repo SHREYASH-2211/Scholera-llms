@@ -1,28 +1,31 @@
 import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle, X } from 'lucide-react'
 
 const BANNER_STYLES = {
-  info: { classes: 'border-navy-200 bg-navy-50 text-ink', Icon: Info, label: 'Information' },
-  success: { classes: 'border-success bg-success-bg text-ink', Icon: CheckCircle2, label: 'Success' },
-  warning: { classes: 'border-warning bg-warning-bg text-ink', Icon: AlertTriangle, label: 'Warning' },
-  error: { classes: 'border-danger bg-danger-bg text-ink', Icon: XCircle, label: 'Error' },
+  info: { classes: 'border-navy-200 border-l-navy bg-navy-50 text-ink', iconClass: 'text-navy', Icon: Info, label: 'Information' },
+  success: { classes: 'border-line border-l-success bg-success-bg text-ink', iconClass: 'text-success', Icon: CheckCircle2, label: 'Success' },
+  warning: { classes: 'border-line border-l-warning bg-warning-bg text-ink', iconClass: 'text-warning', Icon: AlertTriangle, label: 'Warning' },
+  error: { classes: 'border-line border-l-danger bg-danger-bg text-ink', iconClass: 'text-danger', Icon: XCircle, label: 'Error' },
 }
 
 /** Status is carried by an icon and a text label as well as colour. */
 export default function Banner({ variant = 'info', title, children, onDismiss, action }) {
-  const { classes, Icon, label } = BANNER_STYLES[variant]
+  const { classes, iconClass, Icon, label } = BANNER_STYLES[variant]
   return (
-    <div role={variant === 'error' ? 'alert' : 'status'} className={`flex items-start gap-3 rounded border px-3.5 py-3 text-sm ${classes}`}>
-      <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+    <div role={variant === 'error' ? 'alert' : 'status'} className={`flex items-start gap-3 rounded border border-l-4 px-3.5 py-3 text-sm ${classes}`}>
+      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconClass}`} aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">
-          <span className="sr-only">{label}: </span>
-          {title}
-        </p>
+        {title && (
+          <p className="font-semibold">
+            <span className="sr-only">{label}: </span>
+            {title}
+          </p>
+        )}
+        {!title && <span className="sr-only">{label}: </span>}
         {children && <div className={title ? 'mt-0.5 leading-relaxed' : 'leading-relaxed'}>{children}</div>}
-        {action && <div className="mt-2">{action}</div>}
+        {action && <div className="mt-2.5">{action}</div>}
       </div>
       {onDismiss && (
-        <button type="button" onClick={onDismiss} aria-label="Dismiss message" className="-m-2 flex h-10 w-10 items-center justify-center rounded hover:bg-white/60">
+        <button type="button" onClick={onDismiss} aria-label="Dismiss message" className="-m-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded text-muted hover:bg-white hover:text-ink">
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       )}

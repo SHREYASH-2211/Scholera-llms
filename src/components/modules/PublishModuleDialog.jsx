@@ -53,9 +53,12 @@ export default function PublishModuleDialog({ module, materialCount, studentCoun
       }
     >
       <div className="space-y-4">
-        <p className="text-sm leading-relaxed text-ink">
-          Publishing makes this module and its {pluralise(materialCount, 'file')} visible to enrolled students. An email notification will be sent to {studentCountLabel}.
-        </p>
+        <div className="rounded border border-line bg-surface p-3 text-sm leading-relaxed text-ink">
+          <p className="font-semibold text-navy">Visibility and notification summary</p>
+          <p className="mt-1">
+            Publishing makes this module and its <span className="font-medium">{pluralise(materialCount, 'file')}</span> visible to enrolled students. An email notification will be sent to {studentCountLabel}.
+          </p>
+        </div>
         {materialCount === 0 && <Banner variant="warning">This module has no files yet. Students will see an empty module.</Banner>}
         {errorMessage && (
           <Banner variant="error" title="Publishing failed">

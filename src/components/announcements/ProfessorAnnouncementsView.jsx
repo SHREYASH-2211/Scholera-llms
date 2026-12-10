@@ -60,11 +60,12 @@ export default function ProfessorAnnouncementsView() {
 
   return (
     <div>
-      <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
         <div>
-          <h1 className="text-xl font-semibold text-ink">Announcements</h1>
-          <p className="text-sm text-muted">
-            {course.code} · {pluralise(published.length, 'published announcement')} · {pluralise(drafts.length, 'draft')}
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{course.code} · {course.title}</p>
+          <h1 className="mt-0.5 text-2xl font-semibold text-ink">Announcements</h1>
+          <p className="mt-0.5 text-sm tabular-nums text-muted">
+            {pluralise(published.length, 'published announcement')} · {pluralise(drafts.length, 'draft')}
           </p>
         </div>
         <Button variant="primary" icon={Plus} onClick={() => openSession(null)}>
@@ -87,7 +88,7 @@ export default function ProfessorAnnouncementsView() {
       ) : (
         <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
           <section aria-label="Announcement list" className={session ? 'hidden lg:block' : ''}>
-            <div role="group" aria-label="Filter announcements" className="mb-2 flex gap-2">
+            <div role="group" aria-label="Filter announcements" className="mb-2.5 flex gap-1.5">
               {[
                 { value: 'all', label: `All (${announcements.length})` },
                 { value: 'drafts', label: `Drafts (${drafts.length})` },
@@ -98,7 +99,9 @@ export default function ProfessorAnnouncementsView() {
                   type="button"
                   aria-pressed={listFilter === option.value}
                   onClick={() => setListFilter(option.value)}
-                  className={`min-h-11 rounded border px-3 text-sm font-medium sm:min-h-8 sm:text-[13px] ${listFilter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:bg-navy-50'}`}
+                  className={`min-h-11 rounded border px-2.5 text-sm font-medium tabular-nums sm:min-h-8 sm:text-[13px] ${
+                    listFilter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:border-navy-200 hover:bg-navy-50'
+                  }`}
                 >
                   {option.label}
                 </button>
@@ -117,14 +120,23 @@ export default function ProfessorAnnouncementsView() {
                         type="button"
                         onClick={() => openSession(announcement.id)}
                         aria-current={isSelected ? 'true' : undefined}
-                        className={`w-full rounded border border-l-4 bg-white px-3 py-3 text-left hover:bg-surface ${isSelected ? 'border-navy' : 'border-line'} ${announcement.status === 'draft' ? 'border-l-warning' : 'border-l-navy'}`}
+                        className={`w-full rounded border border-l-4 px-3.5 py-3 text-left transition-colors ${
+                          isSelected ? 'border-navy bg-navy-50' : 'border-line bg-white hover:bg-surface'
+                        } ${announcement.status === 'draft' ? 'border-l-warning' : 'border-l-navy'}`}
                       >
-                        <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span className="flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted">
                           <StatusBadge status={announcement.status} />
-                          {announcement.status === 'published' ? formatDate(announcement.published_at) : `Edited ${formatDate(announcement.updated_at)}`}
+                          <span>{announcement.status === 'published' ? formatDate(announcement.published_at) : `Edited ${formatDate(announcement.updated_at)}`}</span>
                         </span>
-                        <span className="mt-1 block text-sm font-semibold leading-snug text-ink">{announcement.title}</span>
-                        {linkedModule && <span className="mt-0.5 block text-xs text-navy">Week {linkedModule.week_number} · {linkedModule.title}</span>}
+                        <span className="mt-1.5 block text-sm font-semibold leading-snug text-ink">{announcement.title}</span>
+                        {announcement.body && (
+                          <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted">{announcement.body}</span>
+                        )}
+                        {linkedModule && (
+                          <span className="mt-1.5 inline-block rounded-sm border border-navy-200 bg-white px-1.5 py-0.5 text-[11px] font-medium text-navy">
+                            Week {linkedModule.week_number} · {linkedModule.title}
+                          </span>
+                        )}
                       </button>
                     </li>
                   )

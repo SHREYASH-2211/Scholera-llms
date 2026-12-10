@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-const FIELD_CLASSES = 'w-full rounded border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-navy disabled:bg-surface disabled:text-muted'
+const FIELD_CLASSES = 'w-full rounded border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-muted focus:border-navy disabled:bg-surface disabled:text-muted sm:text-sm'
 
 export function TextField({ label, hint, error, className = '', ...inputProps }) {
   const id = useId()

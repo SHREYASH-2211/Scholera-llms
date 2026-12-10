@@ -20,7 +20,7 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('')
 
   if (isLoading) return <LoadingBlock label="Checking your session…" />
-  if (session && profile) return <Navigate to={profile.role === 'student' ? '/courses' : '/modules'} replace />
+  if (session && profile) return <Navigate to="/courses" replace />
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -41,9 +41,9 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex justify-center">
-          <BrandMark />
+          <BrandMark showSubtitle />
         </div>
-        <div className="rounded border border-line bg-white p-6">
+        <div className="rounded border border-line border-t-4 border-t-navy bg-white p-6">
           <h1 className="text-lg font-semibold text-ink">Sign in</h1>
           <p className="mb-4 mt-1 text-sm text-muted">Use your university account to open your course.</p>
 
@@ -71,15 +71,15 @@ export default function LoginPage() {
           <p className="mt-1">
             Two demonstration accounts exist, one professor and one student. Your role is read from the database after you sign in; there is no role selector. Passwords are supplied separately and are not stored in this app.
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" onClick={() => setEmail(DEMO_ACCOUNT_EMAILS.professor)} className="min-h-9 rounded border border-line px-2.5 text-ink hover:bg-surface">
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setEmail(DEMO_ACCOUNT_EMAILS.professor)} className="min-h-10 rounded border border-line bg-surface px-2.5 font-medium text-ink hover:border-navy-200 hover:bg-navy-50">
               Fill professor email
             </button>
-            <button type="button" onClick={() => setEmail(DEMO_ACCOUNT_EMAILS.student)} className="min-h-9 rounded border border-line px-2.5 text-ink hover:bg-surface">
+            <button type="button" onClick={() => setEmail(DEMO_ACCOUNT_EMAILS.student)} className="min-h-10 rounded border border-line bg-surface px-2.5 font-medium text-ink hover:border-navy-200 hover:bg-navy-50">
               Fill student email
             </button>
           </div>
-          <p className="mt-2">Accounts are created by the course administrator. There is no public registration.</p>
+          <p className="mt-2.5">Accounts are created by the course administrator. There is no public registration.</p>
         </div>
       </div>
     </div>

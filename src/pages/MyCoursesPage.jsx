@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Archive, BookOpen, Clipboard, GraduationCap, Plus, Search, Users } from 'lucide-react'
+import { Archive, ArchiveRestore, BookOpen, Clipboard, GraduationCap, Plus, Search, Trash2, Users } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useCourse } from '../context/CourseContext'
 import {
   archiveCourse,
   createCourse,
+  deleteCourse,
   enrollInCourse,
   fetchCourseStudents,
   fetchCourseSummary,
@@ -13,6 +14,7 @@ import {
   leaveCourse,
   regenerateCourseEnrollmentCode,
   searchDiscoverableCourses,
+  unarchiveCourse,
   updateCourse,
 } from '../services/courseService'
 import { describeError, pluralise } from '../lib/format'
@@ -93,8 +95,20 @@ export default function MyCoursesPage() {
   const [codes, setCodes] = useState({})
   const [codeMessage, setCodeMessage] = useState('')
   const [courseFilter, setCourseFilter] = useState('')
+  const [archiveFilter, setArchiveFilter] = useState('all') // all | active | archived
   const [archiveConfirm, setArchiveConfirm] = useState(null)
   const [archiveBusy, setArchiveBusy] = useState(false)
+  const [archiveError, setArchiveError] = useState('')
+  const [unarchiveConfirm, setUnarchiveConfirm] = useState(null)
+  const [unarchiveBusy, setUnarchiveBusy] = useState(false)
+  const [unarchiveError, setUnarchiveError] = useState('')
+  const [deleteConfirm, setDeleteConfirm] = useState(null)
+  const [deleteBusy, setDeleteBusy] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const [rotateConfirm, setRotateConfirm] = useState(null)
+  const [rotateBusy, setRotateBusy] = useState(false)
+  const [leaveConfirm, setLeaveConfirm] = useState(null)
+  const [leaveBusy, setLeaveBusy] = useState(false)
   const [studentList, setStudentList] = useState({})
   const [studentListLoading, setStudentListLoading] = useState(null)
   const [joinCode, setJoinCode] = useState('')
@@ -122,12 +136,19 @@ export default function MyCoursesPage() {
     return () => { active = false }
   }, [courses])
 
+  const activeCourseCount = useMemo(() => courses.filter((course) => !course.archived_at).length, [courses])
+  const archivedCourseCount = courses.length - activeCourseCount
+
   const visibleCourses = useMemo(() => {
     const search = courseFilter.trim().toLowerCase()
-    return courses.filter((course) => (
-      !search || course.title.toLowerCase().includes(search) || course.code.toLowerCase().includes(search)
-    ))
-  }, [courses, courseFilter])
+    return courses.filter((course) => {
+      if (isProfessor) {
+        if (archiveFilter === 'active' && course.archived_at) return false
+        if (archiveFilter === 'archived' && !course.archived_at) return false
+      }
+      return !search || course.title.toLowerCase().includes(search) || course.code.toLowerCase().includes(search)
+    })
+  }, [courses, courseFilter, isProfessor, archiveFilter])
 
   const openCourse = (course) => {
     selectCourse(course.id)
@@ -177,20 +198,24 @@ export default function MyCoursesPage() {
     }
   }
 
-  const rotateEnrollmentCode = async (course) => {
-    if (!window.confirm(`Regenerate the enrollment code for ${course.title}? The current code will stop working.`)) return
+  const confirmRotateEnrollmentCode = async () => {
+    if (!rotateConfirm) return
+    setRotateBusy(true)
     setCodeMessage('')
     try {
-      const code = await regenerateCourseEnrollmentCode(course.id)
-      setCodes((current) => ({ ...current, [course.id]: code }))
+      const code = await regenerateCourseEnrollmentCode(rotateConfirm.id)
+      setCodes((current) => ({ ...current, [rotateConfirm.id]: code }))
       try {
         await navigator.clipboard.writeText(code)
         setCodeMessage('New enrollment code generated and copied.')
       } catch {
         setCodeMessage('New enrollment code generated. Copy it from the displayed code field.')
       }
+      setRotateConfirm(null)
     } catch (error) {
       setCodeMessage(describeError(error, 'Could not regenerate the enrollment code.'))
+    } finally {
+      setRotateBusy(false)
     }
   }
 
@@ -209,15 +234,53 @@ export default function MyCoursesPage() {
   const confirmArchive = async () => {
     if (!archiveConfirm) return
     setArchiveBusy(true)
+    setArchiveError('')
     try {
       await archiveCourse(archiveConfirm.id)
       setArchiveConfirm(null)
       setPageNotice(`${archiveConfirm.title} has been archived. Student access is disabled.`)
       await reload({ silent: true })
     } catch (error) {
-      setPageError(describeError(error, 'Could not archive this course.'))
+      setArchiveError(describeError(error, 'Could not archive this course.'))
     } finally {
       setArchiveBusy(false)
+    }
+  }
+
+  const confirmUnarchive = async () => {
+    if (!unarchiveConfirm) return
+    setUnarchiveBusy(true)
+    setUnarchiveError('')
+    try {
+      await unarchiveCourse(unarchiveConfirm.id)
+      setUnarchiveConfirm(null)
+      setPageNotice(`${unarchiveConfirm.title} has been restored from the archive. Enrolled students can access it again.`)
+      await reload({ silent: true })
+    } catch (error) {
+      setUnarchiveError(describeError(error, 'Could not unarchive this course.'))
+    } finally {
+      setUnarchiveBusy(false)
+    }
+  }
+
+  const confirmDeleteCourse = async () => {
+    if (!deleteConfirm) return
+    setDeleteBusy(true)
+    setDeleteError('')
+    try {
+      const { orphanedPaths } = await deleteCourse(deleteConfirm.id)
+      const deletedTitle = deleteConfirm.title
+      setDeleteConfirm(null)
+      setPageNotice(
+        orphanedPaths.length
+          ? `${deletedTitle} was deleted, but ${pluralise(orphanedPaths.length, 'stored file')} could not be removed from storage.`
+          : `${deletedTitle} and all of its modules, materials, and announcements were permanently deleted.`,
+      )
+      await reload({ silent: true })
+    } catch (error) {
+      setDeleteError(describeError(error, 'Could not delete this course.'))
+    } finally {
+      setDeleteBusy(false)
     }
   }
 
@@ -261,14 +324,18 @@ export default function MyCoursesPage() {
     }
   }
 
-  const leave = async (course) => {
-    if (!window.confirm(`Leave ${course.title}? You will lose access to its modules and announcements.`)) return
+  const confirmLeaveCourse = async () => {
+    if (!leaveConfirm) return
+    setLeaveBusy(true)
     try {
-      await leaveCourse(course.id, profile.id)
-      setPageNotice(`You left ${course.title}.`)
+      await leaveCourse(leaveConfirm.id, profile.id)
+      setPageNotice(`You left ${leaveConfirm.title}.`)
+      setLeaveConfirm(null)
       await reload({ silent: true })
     } catch (error) {
       setPageError(describeError(error, 'Could not leave this course.'))
+    } finally {
+      setLeaveBusy(false)
     }
   }
 
@@ -296,12 +363,35 @@ export default function MyCoursesPage() {
       {isProfessor ? (
         <section aria-labelledby="managed-courses-heading" className="space-y-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 id="managed-courses-heading" className="text-base font-semibold text-ink">Courses you manage</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 id="managed-courses-heading" className="text-base font-semibold text-ink">Courses you manage</h2>
+              {archivedCourseCount > 0 && (
+                <div role="group" aria-label="Filter courses by archive status" className="flex gap-1.5">
+                  {[
+                    { value: 'all', label: `All (${courses.length})` },
+                    { value: 'active', label: `Active (${activeCourseCount})` },
+                    { value: 'archived', label: `Archived (${archivedCourseCount})` },
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={archiveFilter === option.value}
+                      onClick={() => setArchiveFilter(option.value)}
+                      className={`min-h-11 rounded border px-2.5 text-sm font-medium tabular-nums sm:min-h-8 sm:text-[13px] ${
+                        archiveFilter === option.value ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:border-navy-200 hover:bg-navy-50'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             {courses.length > 1 && (
               <label className="relative block w-full sm:max-w-xs">
                 <span className="sr-only">Filter your courses</span>
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-                <input value={courseFilter} onChange={(event) => setCourseFilter(event.target.value)} placeholder="Search your courses" className="min-h-11 w-full rounded border border-line bg-white pl-9 pr-3 text-sm focus:border-navy" />
+                <input value={courseFilter} onChange={(event) => setCourseFilter(event.target.value)} placeholder="Search your courses" className="min-h-11 w-full rounded border border-line bg-white pl-9 pr-3 text-base focus:border-navy sm:text-sm" />
               </label>
             )}
           </div>
@@ -311,38 +401,87 @@ export default function MyCoursesPage() {
               Create a course to organise modules and announcements, then share its enrollment code with students.
             </EmptyState>
           )}
-          {courses.length > 0 && !visibleCourses.length && <EmptyState title="No courses match this search">Try a course name or subject code.</EmptyState>}
-          <div className="divide-y divide-line border-y border-line bg-white">
+          {courses.length > 0 && !visibleCourses.length && (
+            <EmptyState
+              title="No courses match this view"
+              action={
+                <Button
+                  onClick={() => {
+                    setCourseFilter('')
+                    setArchiveFilter('all')
+                  }}
+                >
+                  Show all courses
+                </Button>
+              }
+            >
+              Try a different course name, subject code, or status filter.
+            </EmptyState>
+          )}
+          <div className="space-y-3">
             {visibleCourses.map((course) => {
               const summary = summaries[course.id]
               const code = codes[course.id]
+              const isArchived = Boolean(course.archived_at)
               return (
-                <article key={course.id} className="grid gap-4 px-4 py-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+                <article key={course.id} className={`grid gap-4 rounded border border-l-4 border-line bg-white p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start ${isArchived ? 'border-l-warning' : 'border-l-navy'}`}>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-sm border border-navy-200 bg-navy-50 px-2 py-0.5 text-xs font-semibold text-navy">{course.code}</span>
                       <h3 className="text-base font-semibold text-ink">{course.title}</h3>
-                      <span className="rounded-sm border border-line px-2 py-0.5 text-xs font-medium text-muted">{course.code}</span>
-                      {course.archived_at && <span className="rounded-sm border border-warning px-2 py-0.5 text-xs font-medium text-warning">Archived</span>}
+                      {isArchived && <span className="rounded-sm border border-warning bg-warning-bg px-2 py-0.5 text-xs font-medium text-warning">Archived</span>}
                     </div>
                     <p className="mt-1 text-sm text-muted">{course.semester || course.term} {course.academic_year || ''}</p>
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-1.5 text-sm tabular-nums text-muted">
                       {summary ? `${pluralise(summary.student_count, 'student')} · ${pluralise(summary.module_count, 'module')}` : 'Loading enrollment and module counts…'}
-                      {course.is_empty_demo && <span className="ml-2 text-xs">Empty-course demonstration</span>}
-                      {course.demo_enrollment_count > 0 && <span className="ml-2 text-xs">Simulated class size: {course.demo_enrollment_count}; actual enrollment shown separately.</span>}
+                      {course.is_empty_demo && <span className="ml-2 rounded-sm border border-line bg-surface px-1.5 py-0.5 text-xs">Empty-course demonstration</span>}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <Button size="sm" icon={Clipboard} onClick={() => copyEnrollmentCode(course.id)}>Copy enrollment code</Button>
-                      <Button size="sm" onClick={() => rotateEnrollmentCode(course)}>Regenerate code</Button>
+                      <Button size="sm" onClick={() => setRotateConfirm(course)}>Regenerate code</Button>
                       {code && (
-                        <input aria-label={`Enrollment code for ${course.title}`} readOnly value={code} onFocus={(event) => event.target.select()} className="min-h-10 w-full rounded border border-line bg-surface px-2 font-mono text-xs text-ink sm:w-64" />
+                        <input aria-label={`Enrollment code for ${course.title}`} readOnly value={code} onFocus={(event) => event.target.select()} className="min-h-10 w-full rounded border border-line bg-surface px-2.5 font-mono text-xs text-ink sm:w-64" />
                       )}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2 lg:justify-end">
-                    <Button size="sm" icon={BookOpen} onClick={() => openCourse(course)}>Open course</Button>
+                    <Button size="sm" variant="primary" icon={BookOpen} onClick={() => openCourse(course)}>Open course</Button>
                     <Button size="sm" onClick={() => openEditDialog(course)}>Edit</Button>
                     <Button size="sm" icon={Users} onClick={() => loadStudents(course.id)} isLoading={studentListLoading === course.id}>Students</Button>
-                    {!course.archived_at && <Button size="sm" icon={Archive} onClick={() => setArchiveConfirm(course)}>Archive</Button>}
+                    {isArchived ? (
+                      <Button
+                        size="sm"
+                        icon={ArchiveRestore}
+                        onClick={() => {
+                          setUnarchiveError('')
+                          setUnarchiveConfirm(course)
+                        }}
+                      >
+                        Unarchive
+                      </Button>
+                    ) : (
+                      <Button
+                        size="sm"
+                        icon={Archive}
+                        onClick={() => {
+                          setArchiveError('')
+                          setArchiveConfirm(course)
+                        }}
+                      >
+                        Archive
+                      </Button>
+                    )}
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      icon={Trash2}
+                      onClick={() => {
+                        setDeleteError('')
+                        setDeleteConfirm(course)
+                      }}
+                    >
+                      Delete
+                    </Button>
                   </div>
                   {studentList[course.id] && (
                     <div className="border-t border-line pt-3 lg:col-span-2">
@@ -374,25 +513,25 @@ export default function MyCoursesPage() {
               </EmptyState>
             )}
             {courses.length > 0 && (
-              <div className="divide-y divide-line border-y border-line bg-white">
+              <div className="space-y-3">
                 {visibleCourses.map((course) => {
                   const summary = summaries[course.id]
                   return (
-                    <article key={course.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+                    <article key={course.id} className="flex flex-col gap-3 rounded border border-l-4 border-line border-l-navy bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-sm border border-navy-200 bg-navy-50 px-2 py-0.5 text-xs font-semibold text-navy">{course.code}</span>
                           <h3 className="text-base font-semibold text-ink">{course.title}</h3>
-                          <span className="rounded-sm border border-line px-2 py-0.5 text-xs font-medium text-muted">{course.code}</span>
                         </div>
                         <p className="mt-1 text-sm text-muted">{course.semester || course.term} {course.academic_year || ''} · Professor {summary?.professor_name || '—'}</p>
-                        <p className="mt-1 text-sm text-muted">
+                        <p className="mt-1 text-sm tabular-nums text-muted">
                           {summary ? pluralise(summary.unread_count, 'unread announcement') : 'Loading announcements…'}
-                          {course.is_empty_demo && <span className="ml-2 text-xs">Empty-course demonstration</span>}
+                          {course.is_empty_demo && <span className="ml-2 rounded-sm border border-line bg-surface px-1.5 py-0.5 text-xs">Empty-course demonstration</span>}
                         </p>
                       </div>
                       <div className="flex shrink-0 gap-2">
-                        <Button variant="primary" onClick={() => openCourse(course)}>Open course</Button>
-                        <Button onClick={() => leave(course)}>Leave</Button>
+                        <Button variant="primary" icon={BookOpen} onClick={() => openCourse(course)}>Open course</Button>
+                        <Button onClick={() => setLeaveConfirm(course)}>Leave</Button>
                       </div>
                     </article>
                   )
@@ -401,24 +540,24 @@ export default function MyCoursesPage() {
             )}
           </section>
 
-          <section aria-labelledby="join-course-heading" className="grid gap-6 border-t border-line pt-5 lg:grid-cols-2">
-            <div className="space-y-3">
+          <section aria-labelledby="join-course-heading" className="grid gap-4 border-t border-line pt-5 lg:grid-cols-2">
+            <div className="space-y-3 rounded border border-line bg-white p-4">
               <h2 id="join-course-heading" className="text-base font-semibold text-ink">Join with an enrollment code</h2>
               <p className="text-sm text-muted">Ask the professor for the current code. Codes are checked securely by the database.</p>
               <form onSubmit={joinCourse} className="flex flex-col gap-2 sm:flex-row">
                 <label className="sr-only" htmlFor="enrollment-code">Enrollment code</label>
-                <input id="enrollment-code" value={joinCode} onChange={(event) => setJoinCode(event.target.value)} required autoComplete="off" className="min-h-11 min-w-0 flex-1 rounded border border-line bg-white px-3 font-mono text-sm focus:border-navy" placeholder="Enter enrollment code" />
+                <input id="enrollment-code" value={joinCode} onChange={(event) => setJoinCode(event.target.value)} required autoComplete="off" className="min-h-11 min-w-0 flex-1 rounded border border-line bg-white px-3 font-mono text-base focus:border-navy sm:text-sm" placeholder="Enter enrollment code" />
                 <Button type="submit" variant="primary" isLoading={joinBusy} disabled={joinBusy}>{joinBusy ? 'Joining…' : 'Join course'}</Button>
               </form>
               {joinMessage && <Banner variant={joinMessage.variant} title={joinMessage.variant === 'success' ? 'Enrollment complete' : 'Enrollment not completed'}>{joinMessage.text}</Banner>}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 rounded border border-line bg-white p-4">
               <h2 className="text-base font-semibold text-ink">Discover courses</h2>
               <p className="text-sm text-muted">Only courses whose professors allow discovery appear here. Enrollment still requires a code.</p>
               <form onSubmit={searchCourses} className="flex flex-col gap-2 sm:flex-row">
                 <label className="sr-only" htmlFor="course-discovery-search">Search course name, subject code or professor</label>
-                <input id="course-discovery-search" value={discoveryQuery} onChange={(event) => setDiscoveryQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded border border-line bg-white px-3 text-sm focus:border-navy" placeholder="Course name, code or professor" />
+                <input id="course-discovery-search" value={discoveryQuery} onChange={(event) => setDiscoveryQuery(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded border border-line bg-white px-3 text-base focus:border-navy sm:text-sm" placeholder="Course name, code or professor" />
                 <Button type="submit" icon={Search} isLoading={discoveryBusy} disabled={discoveryBusy}>Search</Button>
               </form>
               {discoveryError && <Banner variant="error" title="Search failed">{discoveryError}</Banner>}
@@ -457,10 +596,55 @@ export default function MyCoursesPage() {
         onClose={() => !archiveBusy && setArchiveConfirm(null)}
         onConfirm={confirmArchive}
         title="Archive course"
-        message={`Archive ${archiveConfirm?.title || 'this course'}? Students will lose access to its content. The course and its files will not be deleted.`}
+        message={`Archive ${archiveConfirm?.title || 'this course'}? Students will lose access to its content and the enrollment code will stop working. The course and its files will not be deleted, and you can unarchive it later.`}
         confirmLabel="Archive course"
         isDanger
         isBusy={archiveBusy}
+        errorMessage={archiveError}
+      />
+      <ConfirmDialog
+        isOpen={Boolean(unarchiveConfirm)}
+        onClose={() => !unarchiveBusy && setUnarchiveConfirm(null)}
+        onConfirm={confirmUnarchive}
+        title="Unarchive course"
+        message={`Unarchive ${unarchiveConfirm?.title || 'this course'}? Enrolled students will regain access to its published modules and announcements, and its enrollment code will work again.`}
+        confirmLabel="Unarchive course"
+        isBusy={unarchiveBusy}
+        errorMessage={unarchiveError}
+      />
+      <ConfirmDialog
+        isOpen={Boolean(deleteConfirm)}
+        onClose={() => !deleteBusy && setDeleteConfirm(null)}
+        onConfirm={confirmDeleteCourse}
+        title="Delete this course?"
+        message={
+          deleteConfirm &&
+          `Permanently delete ${deleteConfirm.title} (${deleteConfirm.code})? This will remove ${pluralise(summaries[deleteConfirm.id]?.module_count ?? 0, 'module')}, all uploaded files, all announcements, and ${pluralise(summaries[deleteConfirm.id]?.student_count ?? 0, 'student enrollment')}. This cannot be undone.`
+        }
+        confirmLabel="Delete course"
+        isDanger
+        isBusy={deleteBusy}
+        errorMessage={deleteError}
+      />
+      <ConfirmDialog
+        isOpen={Boolean(rotateConfirm)}
+        onClose={() => !rotateBusy && setRotateConfirm(null)}
+        onConfirm={confirmRotateEnrollmentCode}
+        title="Regenerate enrollment code?"
+        message={`Regenerate the enrollment code for ${rotateConfirm?.title || 'this course'}? The current code will stop working immediately.`}
+        confirmLabel="Regenerate code"
+        isDanger
+        isBusy={rotateBusy}
+      />
+      <ConfirmDialog
+        isOpen={Boolean(leaveConfirm)}
+        onClose={() => !leaveBusy && setLeaveConfirm(null)}
+        onConfirm={confirmLeaveCourse}
+        title="Leave course?"
+        message={`Leave ${leaveConfirm?.title || 'this course'}? You will lose access to its modules and announcements.`}
+        confirmLabel="Leave course"
+        isDanger
+        isBusy={leaveBusy}
       />
     </div>
   )

@@ -57,7 +57,7 @@ export default function Modal({ isOpen, onClose, title, children, footer, size =
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`flex max-h-[92vh] w-full flex-col rounded-t border border-line bg-white shadow-lg sm:rounded ${widthClass}`}
+        className={`flex max-h-[92vh] w-full flex-col rounded-t border border-navy-200 bg-white sm:rounded ${widthClass}`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <h2 id={titleId} className="text-base font-semibold text-ink">

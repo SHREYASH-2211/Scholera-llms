@@ -205,6 +205,26 @@ begin
 end;
 $$;
 
+create or replace function public.unarchive_course(p_course_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_course_professor(p_course_id) then
+    raise exception 'Only an authorised professor can unarchive this course' using errcode = '42501';
+  end if;
+  update public.courses set archived_at = null where id = p_course_id;
+end;
+$$;
+
+create or replace function public.delete_course(p_course_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_course_professor(p_course_id) then
+    raise exception 'Only an authorised professor can delete this course' using errcode = '42501';
+  end if;
+  delete from public.courses where id = p_course_id;
+end;
+$$;
+
 create or replace function public.get_course_enrollment_code(p_course_id uuid)
 returns text language plpgsql stable security definer set search_path = public as $$
 declare
@@ -445,6 +465,8 @@ grant execute on function
   public.create_course(text, text, text, text, integer, boolean),
   public.update_course_details(uuid, text, text, text, text, integer, boolean),
   public.archive_course(uuid),
+  public.unarchive_course(uuid),
+  public.delete_course(uuid),
   public.get_course_enrollment_code(uuid),
   public.regenerate_course_enrollment_code(uuid),
   public.discover_courses(text),
@@ -456,6 +478,8 @@ revoke all on function
   public.create_course(text, text, text, text, integer, boolean),
   public.update_course_details(uuid, text, text, text, text, integer, boolean),
   public.archive_course(uuid),
+  public.unarchive_course(uuid),
+  public.delete_course(uuid),
   public.get_course_enrollment_code(uuid),
   public.regenerate_course_enrollment_code(uuid),
   public.discover_courses(text),

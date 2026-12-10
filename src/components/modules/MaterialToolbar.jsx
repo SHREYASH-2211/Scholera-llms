@@ -25,7 +25,7 @@ export default function MaterialToolbar({ query, onQueryChange, typeFilter, onTy
           </button>
         )}
       </div>
-      <div role="group" aria-label="Filter by file type" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter by file type" className="flex gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {FILE_TYPE_FILTERS.map((filter) => {
           const isActive = typeFilter === filter.value
           const count = typeCounts?.[filter.value]
@@ -35,10 +35,14 @@ export default function MaterialToolbar({ query, onQueryChange, typeFilter, onTy
               type="button"
               aria-pressed={isActive}
               onClick={() => onTypeFilterChange(filter.value)}
-              className={`min-h-11 rounded border px-3 text-sm font-medium sm:min-h-8 sm:text-[13px] ${isActive ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:bg-navy-50'}`}
+              className={`min-h-11 shrink-0 rounded border px-3 text-sm font-medium transition-colors sm:min-h-8 sm:text-[13px] ${
+                isActive ? 'border-navy bg-navy text-white' : 'border-line bg-white text-ink hover:border-navy-200 hover:bg-navy-50'
+              }`}
             >
               {filter.label}
-              {count !== undefined && <span className={`ml-1.5 ${isActive ? 'text-white' : 'text-muted'}`}>{count}</span>}
+              {count !== undefined && (
+                <span className={`ml-1.5 tabular-nums ${isActive ? 'text-navy-100' : 'text-muted'}`}>{count}</span>
+              )}
             </button>
           )
         })}

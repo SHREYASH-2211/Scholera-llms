@@ -7,15 +7,20 @@ import { MAX_FILE_SIZE_LABEL, SUPPORTED_FORMATS_TEXT } from '../../lib/fileTypes
 
 function UploadQueueItem({ item, onRetry, onRetryEmail, onDismiss }) {
   return (
-    <li className="rounded border border-line bg-white p-3">
+    <li className={`rounded border bg-white p-3 ${item.status === 'failed' ? 'border-danger border-l-4' : item.status === 'uploading' ? 'border-navy-200 border-l-4 border-l-navy' : 'border-line'}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="break-words text-sm font-medium text-ink">{item.file.name}</p>
-          <p className="text-xs text-muted">{formatFileSize(item.file.size)}</p>
+          <p className="text-xs tabular-nums text-muted">{formatFileSize(item.file.size)}</p>
         </div>
+        {item.status === 'uploading' && (
+          <span className="shrink-0 rounded-sm border border-navy-200 bg-navy-50 px-1.5 py-0.5 text-[11px] font-semibold text-navy">
+            Uploading
+          </span>
+        )}
         {item.status === 'done' && (
-          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-success">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          <span className="flex shrink-0 items-center gap-1 rounded-sm border border-success bg-success-bg px-1.5 py-0.5 text-xs font-semibold text-success">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             Uploaded
           </span>
         )}
@@ -92,7 +97,9 @@ export default function UploadPanel({ moduleTitle, queueItems, onChooseFiles, on
           setIsDraggingOver(false)
           if (event.dataTransfer.files.length) onDropFiles(event.dataTransfer.files)
         }}
-        className={`flex flex-col items-start gap-2 rounded border border-dashed px-3 py-3 sm:flex-row sm:items-center ${isDraggingOver ? 'border-navy bg-navy-50' : 'border-line bg-surface'}`}
+        className={`flex flex-col items-start gap-2.5 rounded border border-dashed px-3.5 py-3 transition-colors sm:flex-row sm:items-center ${
+          isDraggingOver ? 'border-navy bg-navy-50' : 'border-navy-200 bg-white hover:border-navy'
+        }`}
       >
         <Button icon={Upload} onClick={onChooseFiles} aria-label={`Choose files to upload to ${moduleTitle}`}>
           Choose files
