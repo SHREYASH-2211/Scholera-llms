@@ -14,7 +14,7 @@ Requires Node.js 20 or newer.
 
 ```bash
 npm install
-cp .env.example .env      # then fill in the two values (section 2)
+cp .env.example .env      # fill in Supabase and server-only SMTP settings (section 2)
 npm run dev               # http://localhost:5173
 npm run build             # production build into dist/
 ```
@@ -28,7 +28,22 @@ VITE_SUPABASE_URL=https://<your-project-ref>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Find both in Supabase: **Project Settings → API Keys / Data API**. Only the URL and the **publishable** key belong in the frontend. The publishable key is designed to be public because Row Level Security decides what it can do. Never put a `service_role` / secret key, or the database password, in this project.
+Find both in Supabase: **Project Settings → API Keys / Data API**. Only the URL and the **publishable** key belong in the frontend. The publishable key is designed to be public because Row Level Security decides what it can do. Never prefix server secrets with `VITE_`, commit them, or put them in browser code.
+
+Course emails use Nodemailer on the server and your SMTP account. Add these server-only values to local `.env` and Vercel Environment Variables:
+
+```
+SUPABASE_SERVICE_ROLE_KEY=             # Supabase secret/service-role key; server only
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=Scholera <notifications@your-verified-domain.edu>
+APP_URL=https://your-deployed-app.example
+```
+
+Use an SMTP provider and a sender address/domain it has verified. Student recipients come from the real email addresses on enrolled students' Scholera profiles; each student receives an individual email. Do not send secrets or real student addresses through the browser or commit them. Local Vite development also serves the notification endpoint from the server-side middleware in `vite.config.js`.
 
 ## 3. Supabase setup: exact steps
 
@@ -42,10 +57,11 @@ Run the SQL files in **Supabase Dashboard → SQL Editor → New query**, pastin
 | 2 | `supabase/seed.sql` | CS301 and the empty demo course, memberships, 15 modules (week 15 = draft), 6 announcements, 2 read receipts |
 | 3 | `supabase/multi_course.sql` | Adds course ownership, private enrollment codes, discovery, archival, enrollment RPCs, rate limiting and course-level access rules |
 | 4 | `supabase/realtime.sql` | Adds tables to the `supabase_realtime` publication |
+| 5 | `supabase/email_notifications.sql` | Adds private, idempotent email-delivery status records (no recipient email addresses are copied into this table) |
 
 These scripts are safe to re-run: they use idempotent DDL, conflict-safe demo seed rows and fixed IDs, so they do not overwrite user-created content. Re-running `schema.sql` after course archival is also safe: its access policies continue to deny students archived course content, including stored files.
 
-If `schema.sql`, `seed.sql` and `realtime.sql` were already applied, apply **only** `multi_course.sql` in the SQL Editor. Apply the files in the listed order on a fresh project so the migration can backfill owners and generate codes for the existing demo courses.
+If the earlier schema, seed, multi-course and realtime scripts were already applied, apply **only** `email_notifications.sql` in the SQL Editor. Apply the files in the listed order on a fresh project so the migration can backfill owners and generate codes for the existing demo courses before adding email delivery state.
 
 Expected result of step 1: "Success. No rows returned." If you see an error mentioning `storage.buckets`, confirm the `course-materials` bucket exists (Storage → New bucket → name `course-materials`, **Public bucket off**).
 
@@ -66,6 +82,7 @@ The Vite production build copies files from `public/` and bundled imports. `supa
 ### Authentication setup
 
 - Roles are **not** selected in the UI. `public.role_assignments` is database-admin-only (RLS enabled, no client policies or privileges); a trigger creates `profiles` from this trusted mapping. The app reads `profiles.role` after sign-in. Users cannot edit their own role.
+- For a real email test, provision student accounts with real inboxes that you control; the `example.com` demo addresses are placeholders, not deliverable test recipients.
 - To add an account, first add its trusted role assignment in **Supabase SQL Editor** (substitute real values):
 
   ```sql
@@ -131,7 +148,8 @@ Limitations of Realtime, handled as far as possible:
 1. *My Courses:* Create a course, edit its details, copy or regenerate its enrollment code, view enrolled students, and archive it. Set course discovery on only when students should be able to find its basic details; search never returns enrollment codes.
 2. *Modules:* New module (starts as draft) → Upload files (multiple, choose or drag) → Publish. Tick **Announce these materials to students** in the publish dialog to also create a linked announcement; both are written by one database function in one transaction.
 3. Edit, delete (with confirmation), expand/collapse all, search every material (including drafts), filter by type, download, remove files.
-4. *Announcements:* New announcement → Save draft → Preview → Publish… → confirmation (distinguishes the DBMS simulated class size of 200 from actual enrolled accounts) → publishing indicator → success message with timestamp. If publishing fails, the text is kept and Retry is offered.
+4. *Announcements:* New announcement → Save draft → Preview → Publish… → confirmation with the actual enrolled account count → publishing and email delivery → success or per-recipient failure/retry. If publishing fails, the text is kept and Retry is offered.
+5. Publishing a module emails the currently enrolled students. Uploading a PDF to an already published module emails them about the new file; uploads to drafts and non-PDF files do not send an email.
 
 **Student** (`student@example.com`)
 1. *My Courses:* discover courses that allow discovery, search by course name/code/professor, and join only with a valid code; or enter a code directly. Duplicate enrollment, archived courses and repeated invalid-code attempts are handled by the database.
@@ -152,14 +170,14 @@ The priority scenario is a student finding one reading on a phone 20 minutes bef
 
 ## 7. Intentional scope reductions
 
-- No grading, attendance, chat, AI features, payments, real email or push notifications, or public registration.
-- The DBMS course's 200-student figure is a demonstration value stored in `courses.demo_enrollment_count`; it is shown separately from authenticated enrollments and never implies real notification delivery. New courses use actual enrollment counts.
+- No grading, attendance, chat, AI features, payments, push/SMS notifications, or public registration.
+- The DBMS course's 200-student figure is a demonstration value stored in `courses.demo_enrollment_count`; it is not the recipient count. Email recipients are actual enrolled student accounts with email addresses. New courses use actual enrollment counts.
 - No module reordering, no folders inside modules, no drag-to-reorder, no file versioning, no editing of a published announcement's text.
 - No automated browser/integration test suite is included; verification is described below.
 
 ## 8. Known limitations
 
-- Announcements are published to the course page. **No email, push or SMS is sent.**
+- Email requires a configured SMTP account and a provider-verified sender address. A successful SMTP submission is reported per actual enrolled student; push and SMS are not sent.
 - Files are uploaded straight from the browser, so the 20 MB limit is the practical limit; there is no resumable upload.
 - Upload progress is real for uploads (XMLHttpRequest events). If the browser reports no length, an indeterminate bar is shown instead of a percentage.
 - Previewing PDFs inside the page is not reliable on every mobile browser; "Open in new tab" and "Download" are always offered. PPTX and DOCX have no preview.
@@ -169,7 +187,7 @@ The priority scenario is a student finding one reading on a phone 20 minutes bef
 
 ## 9. Simulated functionality
 
-- The DBMS assignment's simulated class size of 200 (separate from actual enrolled accounts).
+- The DBMS assignment's simulated class size of 200 (separate from actual enrolled accounts and email recipients).
 - The *Demonstration mode* failure switches.
 - Sample learning materials and announcements (labelled "Demo" / demonstration text).
 
@@ -179,16 +197,17 @@ Nothing else is mocked: authentication, data, files and real-time updates all us
 
 1. Push the project to GitHub.
 2. In Vercel: **Add New → Project**, import the repository. Framework preset: **Vite** (build `npm run build`, output `dist`).
-3. **Settings → Environment Variables:** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production and Preview.
-4. Deploy. `vercel.json` rewrites all paths to `index.html` so `/modules` and `/announcements` work on refresh.
+3. **Settings → Environment Variables:** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production and Preview. Add `SUPABASE_SERVICE_ROLE_KEY`, all `SMTP_*` values and `APP_URL` as server-side variables (never with a `VITE_` prefix).
+4. Deploy. `vercel.json` rewrites app routes to `index.html` so `/modules` and `/announcements` work on refresh; Vercel serves `/api/course-notifications` as a server function.
 5. In Supabase: **Authentication → URL Configuration**, set the Site URL to your Vercel URL.
 
 ## 11. Verification performed
 
 - `npm run build` succeeds. Vite reports a 600 kB minified JavaScript chunk warning; the build is functional, but further code-splitting is a possible performance improvement.
-- `npm test` passes four unit tests. The seed manifest and asset folder each contain 120 files, with no missing assets; `dist/` contains no sample documents.
+- `npm test` passes nine unit tests. The seed manifest and asset folder each contain 120 files, with no missing assets; `dist/` contains no sample documents.
 - In an isolated local PostgreSQL test cluster, `schema.sql`, `seed.sql`, and `multi_course.sql` were applied; `multi_course.sql` was then re-run successfully. Test identities for two professors and two students verified owner/other-professor access, discoverable search output, successful and duplicate enrollment, invalid-code throttling, published-only module/material/announcement/Storage visibility, archived-course denial, and denied self-role/arbitrary-membership writes.
 - **Hosted workflow check:** on [scholera-lms.vercel.app](https://scholera-lms.vercel.app), a professor in Networking (CNN023) observed upload progress and a simulated failure, retried a real sample PDF upload, and published a module and linked announcement. At 390 px, a student found and opened the reading, read the announcement, then refreshed to confirm persistence. The original hosted Retry/Publish checks used browser automation rather than ordinary taps.
+- **Email delivery:** implementation uses the authenticated professor session, server-side course membership lookup and Nodemailer SMTP. Actual SMTP delivery has not been verified until the deployment is configured with a real SMTP account, verified sender and real enrolled student email addresses.
 - **Local mobile interaction check:** after the toolbar and scroll-margin fix, ordinary clicks retried an upload successfully at 390 px and opened the Publish dialog at both 390 px and 768 px. This UI fix, the dashboard-feedback fix, and the archive-aware SQL change have **not** been deployed to Vercel.
 - **Still unverified on the live project:** the full RLS regression matrix, Realtime delivery, and archive restrictions against the deployed Supabase database. The disposable workflow content created in CNN023 also remains published pending cleanup confirmation.
 
@@ -201,7 +220,8 @@ Nothing else is mocked: authentication, data, files and real-time updates all us
 5. Confirm the professor sees 15 modules and all 120 demo materials; students see the 14 published weeks and 112 materials (the eight week-15 files are intentionally hidden while that module is a draft). Rerun `seed:storage` and confirm it skips existing files.
 6. Upload, preview and download a real file as a professor/student respectively. Verify Storage paths begin with the selected course UUID and a student cannot access a draft module object's URL.
 7. Publish an announcement in one browser and verify only members of that course receive the Realtime update and unread count changes. Check draft, in-progress, failure/retry and success states; verify the DBMS figure of 200 remains labeled simulated while actual students are counted separately.
-8. Exercise an empty course, no search results, empty announcements and mobile layouts at 390 px, especially Student Modules search, filters, filenames and file actions.
+8. Configure SMTP with a verified sender and test delivery to a real test student. Confirm only enrolled students receive module/announcement emails, PDFs in published modules send one email, draft uploads do not, and failed deliveries can be retried without resending successful recipients.
+9. Exercise an empty course, no search results, empty announcements and mobile layouts at 390 px, especially Student Modules search, filters, filenames and file actions.
 
 ## 13. AI use and research
 

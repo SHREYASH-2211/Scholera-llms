@@ -27,7 +27,7 @@ An empty course looks tidy; a real one has 15 modules and 120 files. Layouts wer
 
 - **Left sidebar (desktop):** brand, course information and selector, My Courses, Modules, Announcements, user and log out. Course administration remains easy to find without hiding the two core content areas.
 - **Bottom bar (mobile):** My Courses, Modules, Announcements, Account. Placed in thumb reach; the Account sheet holds course info, switch account, log out and demonstration mode.
-- **Course info distinguishes simulated from actual counts.** The DBMS course's 200-student assignment scenario is labeled as a demonstration figure, separately from real authenticated enrollments. Newly created courses use actual enrollment counts.
+- **Course info distinguishes simulated from actual counts.** The DBMS course's 200-student assignment scenario is labeled as a demonstration figure, separately from real authenticated enrollments. It is never used as an email recipient count; notification emails go only to actual enrolled student accounts. Newly created courses use actual enrollment counts.
 
 ## Modules
 
@@ -43,11 +43,13 @@ An empty course looks tidy; a real one has 15 modules and 120 files. Layouts wer
 
 ## Announcements
 
-- **Publishing is a deliberate, three-state flow** (confirm, in progress, result). The confirmation says who it is intended for (the 200 enrolled students, a demonstration figure) and states that no email or push notification is sent, so the professor is not misled about delivery.
+- **Publishing is a deliberate, three-state flow** (confirm, in progress, result). The confirmation shows the actual enrolled student account count. A successful publish sends an individual email to each enrolled student's account address; the result reports delivery counts and allows failed recipients to be retried without re-emailing successful recipients. The simulated 200-student figure is never presented as actual email delivery.
 - **Failure preserves input.** Content stays in the form and in the dialog; the button becomes "Try again".
 - **Preview before publishing** shows exactly the student-facing layout.
 - **Students are never interrupted:** no modal pop-ups. Unread items are marked with a left bar, label and bold title, with a count in the navigation. Opening an announcement marks it read; it can be marked unread again.
 - **Linked modules** open the Modules page at that module, expanded.
+- **Email delivery** uses a server-side SMTP transport. Publishing a module, publishing an announcement, or adding a PDF to an already-published module emails only currently enrolled students. Draft modules are never emailed; the teacher's name and course details appear in the message. SMTP credentials remain server-side.
+- **Email links carry the course ID** so a student enrolled in multiple subjects lands in the correct course and module rather than whichever course was selected last.
 
 ## Publish and announce
 

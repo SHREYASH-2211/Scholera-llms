@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import { useDemoMode } from './DemoModeContext'
 import { fetchAccountCounts, fetchCourses } from '../services/courseService'
@@ -12,6 +13,8 @@ const CourseContext = createContext(null)
 export function CourseProvider({ children }) {
   const { profile, isStudent } = useAuth()
   const { simulateConnectionFailure } = useDemoMode()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedCourseId = searchParams.get('course')
 
   const [courses, setCourses] = useState([])
   const [selectedCourseId, setSelectedCourseId] = useState(null)
@@ -39,9 +42,11 @@ export function CourseProvider({ children }) {
           throw new Error('Simulated database connection failure (demonstration mode). Nothing is wrong with your real connection.')
         }
         const loadedCourses = await fetchCourses()
-        const activeCourseId = loadedCourses.some((course) => course.id === selectedCourseIdRef.current)
-          ? selectedCourseIdRef.current
-          : loadedCourses[0]?.id ?? null
+        const activeCourseId = loadedCourses.some((course) => course.id === requestedCourseId)
+          ? requestedCourseId
+          : loadedCourses.some((course) => course.id === selectedCourseIdRef.current)
+            ? selectedCourseIdRef.current
+            : loadedCourses[0]?.id ?? null
 
         let nextModules = []
         let nextMaterials = []
@@ -84,7 +89,7 @@ export function CourseProvider({ children }) {
         setStatus('error')
       }
     },
-    [profile, simulateConnectionFailure],
+    [profile, simulateConnectionFailure, requestedCourseId],
   )
 
   useEffect(() => {
@@ -95,9 +100,14 @@ export function CourseProvider({ children }) {
     (courseId) => {
       selectedCourseIdRef.current = courseId
       setSelectedCourseId(courseId)
-      loadCourseContent()
+      const nextParams = new URLSearchParams(searchParams)
+      nextParams.delete('module')
+      if (courseId) nextParams.set('course', courseId)
+      else nextParams.delete('course')
+      if (nextParams.toString() === searchParams.toString()) loadCourseContent()
+      else setSearchParams(nextParams, { replace: true })
     },
-    [loadCourseContent],
+    [loadCourseContent, searchParams, setSearchParams],
   )
 
   const course = courses.find((candidate) => candidate.id === selectedCourseId) ?? null

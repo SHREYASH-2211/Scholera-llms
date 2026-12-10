@@ -8,6 +8,7 @@ import { SelectField, TextArea, TextField } from '../ui/FormFields'
 import AnnouncementPreview from './AnnouncementPreview'
 import { useDemoMode } from '../../context/DemoModeContext'
 import { deleteAnnouncement, saveAnnouncement } from '../../services/announcementService'
+import { describeEmailDelivery, sendCourseEmailNotification } from '../../services/courseNotificationService'
 import { describeError, formatDateTime } from '../../lib/format'
 
 const timeFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' })
@@ -28,6 +29,10 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
   const [isPublished, setIsPublished] = useState(initialAnnouncement?.status === 'published')
   const [publishedAt, setPublishedAt] = useState(initialAnnouncement?.published_at ?? null)
   const [justPublished, setJustPublished] = useState(false)
+  const [emailState, setEmailState] = useState('idle')
+  const [emailResult, setEmailResult] = useState(null)
+  const [emailError, setEmailError] = useState('')
+  const [emailEvent, setEmailEvent] = useState(null)
 
   const [mode, setMode] = useState('edit')
   const [isSavingDraft, setIsSavingDraft] = useState(false)
@@ -87,22 +92,53 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
     if (publishPhase === 'publishing') return
     setPublishPhase('publishing')
     setPublishError('')
+    let saved
     try {
       if (simulatePublishFailure) {
         throw new Error('Simulated publishing failure (demonstration mode). Nothing was sent to Supabase.')
       }
-      const saved = await persist(true)
-      setCurrentId(saved.id)
-      onIdChange(saved.id)
-      setIsPublished(true)
-      setPublishedAt(saved.published_at)
-      setJustPublished(true)
-      setMode('edit')
-      setPublishPhase('idle')
-      await onChanged()
+      saved = await persist(true)
     } catch (error) {
       setPublishError(describeError(error))
       setPublishPhase('failed')
+      return
+    }
+
+    setCurrentId(saved.id)
+    onIdChange(saved.id)
+    setIsPublished(true)
+    setPublishedAt(saved.published_at)
+    setJustPublished(true)
+    setMode('edit')
+    setEmailState('sending')
+    const notification = { event: 'announcement_published', announcementId: saved.id }
+    setEmailEvent(notification)
+    try {
+      const result = await sendCourseEmailNotification(notification)
+      setEmailResult(result)
+      setEmailState(result.failedCount > 0 || result.sendingCount > 0 ? 'failed' : result.sentCount > 0 ? 'sent' : 'none')
+      setEmailError(result.failedCount > 0 || result.sendingCount > 0 ? describeEmailDelivery(result) : '')
+    } catch (error) {
+      setEmailState('failed')
+      setEmailError(describeError(error))
+    } finally {
+      setPublishPhase('idle')
+      await onChanged()
+    }
+  }
+
+  const handleRetryEmail = async () => {
+    if (!emailEvent || emailState === 'sending') return
+    setEmailState('sending')
+    setEmailError('')
+    try {
+      const result = await sendCourseEmailNotification(emailEvent)
+      setEmailResult(result)
+      setEmailState(result.failedCount > 0 || result.sendingCount > 0 ? 'failed' : result.sentCount > 0 ? 'sent' : 'none')
+      setEmailError(result.failedCount > 0 || result.sendingCount > 0 ? describeEmailDelivery(result) : '')
+    } catch (error) {
+      setEmailState('failed')
+      setEmailError(describeError(error))
     }
   }
 
@@ -138,8 +174,24 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
 
       <div className="space-y-4 p-4">
         {justPublished && (
-          <Banner variant="success" title="Announcement published">
-            Published on {formatDateTime(publishedAt)} to {course.code}. It now appears on the Announcements page for students enrolled in this course. Scholera does not send emails or push notifications.
+          <Banner
+            variant={emailState === 'failed' || emailState === 'none' ? 'warning' : 'success'}
+            title={emailState === 'failed' ? 'Announcement published; some emails need attention' : emailState === 'none' ? 'Announcement published; no student emails sent' : 'Announcement published'}
+            action={emailState === 'failed' && (
+              <Button size="sm" onClick={handleRetryEmail} isLoading={emailState === 'sending'}>
+                Retry failed emails
+              </Button>
+            )}
+          >
+            Published on {formatDateTime(publishedAt)} to {course.code}. It appears in Scholera for enrolled students.
+            {' '}
+            {emailState === 'sending'
+              ? 'Emailing enrolled students…'
+              : emailState === 'failed'
+                ? emailError
+                : emailState === 'none'
+                  ? emailResult ? describeEmailDelivery(emailResult) : emailError
+                  : emailResult ? describeEmailDelivery(emailResult) : 'Email delivery is ready.'}
           </Banner>
         )}
         {publishError && publishPhase === 'idle' && !isPublished && (
@@ -203,11 +255,11 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
           <li>It appears on the Announcements page for students in this course.</li>
           {linkedModule && <li>It links to Week {linkedModule.week_number}: {linkedModule.title}.</li>}
-          <li>Scholera does not send emails, push notifications or messages. Students see it when they open the app.</li>
+          <li>An email will be sent to the enrolled students’ addresses on their Scholera accounts.</li>
         </ul>
         {publishPhase === 'publishing' && (
           <div className="mt-3">
-            <Spinner label="Publishing to the course…" />
+            <Spinner label="Publishing and emailing students…" />
           </div>
         )}
       </ConfirmDialog>

@@ -20,9 +20,7 @@ export default function ProfessorAnnouncementsView() {
   const publishedModules = useMemo(() => modules.filter((module) => module.status === 'published'), [modules])
   const modulesById = useMemo(() => new Map(modules.map((module) => [module.id, module])), [modules])
   const actualStudentCount = accountCounts?.student_accounts ?? 0
-  const studentCountLabel = course.demo_enrollment_count > 0
-    ? `simulated class size ${course.demo_enrollment_count} (not actual enrollment); ${pluralise(actualStudentCount, 'actual student')}`
-    : `${pluralise(actualStudentCount, 'student')} actually enrolled`
+  const studentCountLabel = `${pluralise(actualStudentCount, 'enrolled student account')} with an email address`
 
   const drafts = announcements.filter((announcement) => announcement.status === 'draft')
   const published = announcements.filter((announcement) => announcement.status === 'published')
@@ -84,7 +82,7 @@ export default function ProfessorAnnouncementsView() {
             </Button>
           }
         >
-          Announcements are published to the course page. Students read them in Scholera; no emails or push notifications are sent.
+          Announcements appear in Scholera and are emailed to the students enrolled in this course.
         </EmptyState>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">

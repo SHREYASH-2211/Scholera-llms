@@ -11,6 +11,7 @@ import { filterMaterials, groupByModule } from '../../lib/materialFilters'
 import { describeError, formatDateTime, pluralise } from '../../lib/format'
 import { createModule, deleteModule, publishModule, unpublishModule, updateModule } from '../../services/moduleService'
 import { removeMaterial } from '../../services/materialService'
+import { describeEmailDelivery, sendCourseEmailNotification } from '../../services/courseNotificationService'
 import Banner, { EmptyState } from '../ui/Feedback'
 import Button from '../ui/Button'
 import { ConfirmDialog } from '../ui/Modal'
@@ -55,11 +56,22 @@ export default function ProfessorModulesView() {
   }, [materials])
 
   const refreshContent = useCallback(() => reload({ silent: true }), [reload])
-  const uploadQueue = useUploadQueue({ courseId: course.id, userId: profile.id, simulateFailure: simulateUploadFailure, onUploaded: refreshContent })
+  const notifyPdfUpload = useCallback(
+    ({ materialId, moduleId }) => {
+      if (modulesById.get(moduleId)?.status !== 'published') return null
+      return sendCourseEmailNotification({ event: 'pdf_uploaded', materialId })
+    },
+    [modulesById],
+  )
+  const uploadQueue = useUploadQueue({
+    courseId: course.id,
+    userId: profile.id,
+    simulateFailure: simulateUploadFailure,
+    onUploaded: refreshContent,
+    onPdfUploaded: notifyPdfUpload,
+  })
   const actualStudentCount = accountCounts?.student_accounts ?? 0
-  const studentCountLabel = course.demo_enrollment_count > 0
-    ? `simulated class size ${course.demo_enrollment_count} (not actual enrollment); ${pluralise(actualStudentCount, 'actual student')}`
-    : `${pluralise(actualStudentCount, 'student')} actually enrolled`
+  const studentCountLabel = `${pluralise(actualStudentCount, 'enrolled student')} with a Scholera email address`
 
   useEffect(() => {
     if (hasSetInitialExpansion.current || !modules.length) return
@@ -110,11 +122,59 @@ export default function ProfessorModulesView() {
     const result = await publishModule(publishTarget.id, { announce, announcementTitle: title, announcementBody: body })
     await refreshContent()
     const when = formatDateTime(result.module_published_at)
-    setNotice({
-      variant: 'success',
-      title: announce ? 'Module published and announced' : 'Module published',
-      text: `Week ${publishTarget.week_number}: ${publishTarget.title} was published on ${when}.${announce ? ' The announcement is on the Announcements page, linked to this module.' : ''}`,
-    })
+    const notification = {
+      event: 'module_published',
+      moduleId: result.module_id,
+      ...(result.announcement_id ? { announcementId: result.announcement_id } : {}),
+    }
+    try {
+      const delivery = await sendCourseEmailNotification(notification)
+      const needsRetry = delivery.failedCount > 0 || delivery.sendingCount > 0
+      setNotice({
+        variant: needsRetry || delivery.sentCount === 0 ? 'warning' : 'success',
+        title: needsRetry
+          ? 'Module published; some emails need attention'
+          : delivery.sentCount === 0
+            ? 'Module published; no student emails sent'
+            : 'Module published; emails submitted',
+        text: `Week ${publishTarget.week_number}: ${publishTarget.title} was published on ${when}. ${describeEmailDelivery(delivery)}`,
+        retryEvent: needsRetry ? notification : null,
+      })
+    } catch (error) {
+      setNotice({
+        variant: 'warning',
+        title: 'Module published; email notification failed',
+        text: `Week ${publishTarget.week_number}: ${publishTarget.title} is available in Scholera, but student emails were not confirmed. ${describeError(error)}`,
+        retryEvent: notification,
+      })
+    }
+  }
+
+  const handleRetryEmail = async () => {
+    if (!notice?.retryEvent || notice.isRetrying) return
+    const retryEvent = notice.retryEvent
+    setNotice({ ...notice, isRetrying: true })
+    try {
+      const delivery = await sendCourseEmailNotification(retryEvent)
+      const needsRetry = delivery.failedCount > 0 || delivery.sendingCount > 0
+      setNotice({
+        variant: needsRetry || delivery.sentCount === 0 ? 'warning' : 'success',
+        title: needsRetry
+          ? 'Some student emails still need attention'
+          : delivery.sentCount === 0
+            ? 'No student emails were sent'
+            : 'Student email submissions complete',
+        text: describeEmailDelivery(delivery),
+        retryEvent: needsRetry ? retryEvent : null,
+      })
+    } catch (error) {
+      setNotice({
+        variant: 'warning',
+        title: 'Email retry failed',
+        text: describeError(error),
+        retryEvent,
+      })
+    }
   }
 
   const handleDeleteModule = () =>
@@ -189,7 +249,16 @@ export default function ProfessorModulesView() {
 
       <div className="mt-4 space-y-3">
         {notice && (
-          <Banner variant={notice.variant} title={notice.title} onDismiss={() => setNotice(null)}>
+          <Banner
+            variant={notice.variant}
+            title={notice.title}
+            onDismiss={() => setNotice(null)}
+            action={notice.retryEvent && (
+              <Button size="sm" onClick={handleRetryEmail} isLoading={notice.isRetrying}>
+                Retry email
+              </Button>
+            )}
+          >
             {notice.text}
           </Banner>
         )}
@@ -256,6 +325,7 @@ export default function ProfessorModulesView() {
                   uploadQueue.addFiles(moduleId, files)
                 }}
                 onRetryUpload={uploadQueue.retry}
+                onRetryEmail={uploadQueue.retryNotification}
                 onDismissUpload={uploadQueue.dismiss}
                 onEdit={() => setModuleForm({ module })}
                 onDelete={() => setDeleteTarget(module)}

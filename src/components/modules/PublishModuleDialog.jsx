@@ -54,7 +54,7 @@ export default function PublishModuleDialog({ module, materialCount, studentCoun
     >
       <div className="space-y-4">
         <p className="text-sm leading-relaxed text-ink">
-          Publishing makes this module and its {pluralise(materialCount, 'file')} visible to students enrolled in the course ({studentCountLabel}).
+          Publishing makes this module and its {pluralise(materialCount, 'file')} visible to enrolled students. An email notification will be sent to {studentCountLabel}.
         </p>
         {materialCount === 0 && <Banner variant="warning">This module has no files yet. Students will see an empty module.</Banner>}
         {errorMessage && (
@@ -67,7 +67,7 @@ export default function PublishModuleDialog({ module, materialCount, studentCoun
           <div className="space-y-3 rounded border border-line bg-surface p-3">
             <TextField label="Announcement title" value={title} onChange={(event) => setTitle(event.target.value)} maxLength={200} disabled={isPublishing} />
             <TextArea label="Announcement message" value={body} onChange={(event) => setBody(event.target.value)} rows={4} maxLength={5000} disabled={isPublishing} error={fieldError} />
-            <p className="text-xs text-muted">The module and the announcement are published together, or not at all. Scholera does not send emails or push notifications.</p>
+            <p className="text-xs text-muted">The module and the announcement are published together, or not at all. Students receive one email with the module and announcement details.</p>
           </div>
         )}
       </div>

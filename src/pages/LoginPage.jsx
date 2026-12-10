@@ -20,7 +20,7 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState('')
 
   if (isLoading) return <LoadingBlock label="Checking your session…" />
-  if (session && profile) return <Navigate to="/modules" replace />
+  if (session && profile) return <Navigate to={profile.role === 'student' ? '/courses' : '/modules'} replace />
 
   const handleSubmit = async (event) => {
     event.preventDefault()

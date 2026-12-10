@@ -5,7 +5,7 @@ import { ProgressBar } from '../ui/Feedback'
 import { formatFileSize } from '../../lib/format'
 import { MAX_FILE_SIZE_LABEL, SUPPORTED_FORMATS_TEXT } from '../../lib/fileTypes'
 
-function UploadQueueItem({ item, onRetry, onDismiss }) {
+function UploadQueueItem({ item, onRetry, onRetryEmail, onDismiss }) {
   return (
     <li className="rounded border border-line bg-white p-3">
       <div className="flex items-start justify-between gap-3">
@@ -51,11 +51,32 @@ function UploadQueueItem({ item, onRetry, onDismiss }) {
           </div>
         </div>
       )}
+
+      {item.status === 'done' && item.emailStatus === 'sending' && (
+        <p role="status" className="mt-2 text-xs text-muted">Emailing enrolled students…</p>
+      )}
+      {item.status === 'done' && item.emailStatus === 'sent' && (
+        <p role="status" className="mt-2 text-xs text-success">{item.emailMessage}</p>
+      )}
+      {item.status === 'done' && item.emailStatus === 'none' && (
+        <p role="status" className="mt-2 text-xs text-muted">{item.emailMessage}</p>
+      )}
+      {item.status === 'done' && item.emailStatus === 'failed' && (
+        <div role="alert" className="mt-2 rounded border border-danger bg-danger-bg p-2.5">
+          <p className="text-sm text-ink">
+            <span className="font-semibold">Student email notification failed. </span>
+            {item.emailError || item.emailMessage}
+          </p>
+          <Button size="sm" icon={RotateCcw} onClick={() => onRetryEmail(item.id)} className="mt-2 scroll-mt-24 scroll-mb-24">
+            Retry email
+          </Button>
+        </div>
+      )}
     </li>
   )
 }
 
-export default function UploadPanel({ moduleTitle, queueItems, onChooseFiles, onDropFiles, onRetry, onDismiss }) {
+export default function UploadPanel({ moduleTitle, queueItems, onChooseFiles, onDropFiles, onRetry, onRetryEmail, onDismiss }) {
   const [isDraggingOver, setIsDraggingOver] = useState(false)
 
   return (
@@ -83,7 +104,7 @@ export default function UploadPanel({ moduleTitle, queueItems, onChooseFiles, on
       {queueItems.length > 0 && (
         <ul aria-label="Uploads" className="space-y-2">
           {queueItems.map((item) => (
-            <UploadQueueItem key={item.id} item={item} onRetry={onRetry} onDismiss={onDismiss} />
+            <UploadQueueItem key={item.id} item={item} onRetry={onRetry} onRetryEmail={onRetryEmail} onDismiss={onDismiss} />
           ))}
         </ul>
       )}

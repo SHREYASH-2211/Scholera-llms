@@ -8,7 +8,7 @@ import UploadPanel from './UploadPanel'
 import { ACCEPT_ATTRIBUTE } from '../../lib/fileTypes'
 import { pluralise } from '../../lib/format'
 
-export default function ProfessorModuleCard({ module, materials, isExpanded, isCurrentWeek, onToggle, onExpand, uploadItems, onAddFiles, onRetryUpload, onDismissUpload, onEdit, onDelete, onPublish, onUnpublish, actions }) {
+export default function ProfessorModuleCard({ module, materials, isExpanded, isCurrentWeek, onToggle, onExpand, uploadItems, onAddFiles, onRetryUpload, onRetryEmail, onDismissUpload, onEdit, onDelete, onPublish, onUnpublish, actions }) {
   const fileInputRef = useRef(null)
   const actionTriggerRef = useRef(null)
   const [isActionsOpen, setIsActionsOpen] = useState(false)
@@ -105,7 +105,7 @@ export default function ProfessorModuleCard({ module, materials, isExpanded, isC
         <div id={panelId} className="space-y-3 border-t border-line p-3">
           {module.description && <p className="text-sm leading-relaxed text-muted">{module.description}</p>}
           {isDraft && <Banner variant="warning" title="Draft module">Students cannot see this module or its files until you publish it.</Banner>}
-          <UploadPanel moduleTitle={module.title} queueItems={uploadItems} onChooseFiles={() => fileInputRef.current?.click()} onDropFiles={handleDroppedFiles} onRetry={onRetryUpload} onDismiss={onDismissUpload} />
+          <UploadPanel moduleTitle={module.title} queueItems={uploadItems} onChooseFiles={() => fileInputRef.current?.click()} onDropFiles={handleDroppedFiles} onRetry={onRetryUpload} onRetryEmail={onRetryEmail} onDismiss={onDismissUpload} />
           {materials.length ? (
             <MaterialList materials={materials} canManage label={`Materials in week ${module.week_number}`} actions={actions} />
           ) : (
