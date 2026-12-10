@@ -172,7 +172,7 @@ export default function ProfessorModulesView() {
       </header>
 
       {modules.length > 0 && (
-        <div className="-mx-4 border-b border-line bg-surface px-4 py-2 sm:sticky sm:top-14 sm:z-20 sm:-mx-6 sm:px-6 lg:top-0">
+        <div className="-mx-4 border-b border-line bg-surface px-4 py-2 sm:-mx-6 sm:px-6 lg:sticky lg:top-0 lg:z-20">
           <MaterialToolbar query={query} onQueryChange={setQuery} typeFilter={typeFilter} onTypeFilterChange={setTypeFilter} typeCounts={typeCounts} placeholder="Search all materials" />
           {!isSearching && (
             <div className="mt-2 flex flex-wrap gap-2">

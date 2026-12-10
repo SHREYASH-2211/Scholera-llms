@@ -1,6 +1,6 @@
 # Design decisions
 
-These explain the reasoning behind the main interface choices. They are design rationale, not research findings: **no usability testing or competitor research was carried out for this prototype**, and no claims are made about other LMS products.
+These explain the reasoning behind the main interface choices. They are design rationale, not user-test findings. Sourced competitor desk research and its limitations are recorded in [research/README.md](research/README.md); no comparative usability testing or common competitor problem has been established.
 
 ## Context: week 14, not week 1
 
@@ -51,7 +51,7 @@ An empty course looks tidy; a real one has 15 modules and 120 files. Layouts wer
 
 ## Publish and announce
 
-Professors who upload materials commonly follow with an announcement that repeats the same information. The publish dialog offers an optional checkbox, **Announce these materials to students**, with a title and message prefilled from the module that can be edited in place. The module and announcement are written by one database function in one transaction, so students never see a published module without its announcement, or an announcement pointing at an unpublished module. This is a potential extra-credit workflow convenience; no claim is made about other platforms. Manual comparison remains outstanding; see [research/README.md](research/README.md).
+The publish dialog offers an optional checkbox, **Announce these materials to students**, with a title and message prefilled from the module that can be edited in place. The module and announcement are written by one database function in one transaction, so students never see a published module without its announcement, or an announcement pointing at an unpublished module. This is a potential extra-credit workflow convenience; no claim is made about other platforms. The available desk research and remaining comparison work are recorded in [research/README.md](research/README.md).
 
 ## Real-time updates
 

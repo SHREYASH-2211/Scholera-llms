@@ -186,10 +186,11 @@ Nothing else is mocked: authentication, data, files and real-time updates all us
 ## 11. Verification performed
 
 - `npm run build` succeeds. Vite reports a 600 kB minified JavaScript chunk warning; the build is functional, but further code-splitting is a possible performance improvement.
-- `npm test` passes two pagination tests, including a simulated 25-row REST cap returning all 120 records. The seed manifest and asset folder both contain 120 files, with no missing assets; `dist/` contains no sample documents.
+- `npm test` passes four unit tests. The seed manifest and asset folder each contain 120 files, with no missing assets; `dist/` contains no sample documents.
 - In an isolated local PostgreSQL test cluster, `schema.sql`, `seed.sql`, and `multi_course.sql` were applied; `multi_course.sql` was then re-run successfully. Test identities for two professors and two students verified owner/other-professor access, discoverable search output, successful and duplicate enrollment, invalid-code throttling, published-only module/material/announcement/Storage visibility, archived-course denial, and denied self-role/arbitrary-membership writes.
-- At 390 px, the running app's login page had no horizontal overflow. Student Modules and other authenticated workflows were not browser-tested because no staging test credentials were available.
-- **Not verified here:** applying the migration to the live Supabase project, live Auth/RLS behavior, actual cloud file upload/download, Realtime delivery or the Student Modules mobile layout. Run the checklist below against staging before claiming those checks.
+- **Hosted workflow check:** on [scholera-lms.vercel.app](https://scholera-lms.vercel.app), a professor in Networking (CNN023) observed upload progress and a simulated failure, retried a real sample PDF upload, and published a module and linked announcement. At 390 px, a student found and opened the reading, read the announcement, then refreshed to confirm persistence. The original hosted Retry/Publish checks used browser automation rather than ordinary taps.
+- **Local mobile interaction check:** after the toolbar and scroll-margin fix, ordinary clicks retried an upload successfully at 390 px and opened the Publish dialog at both 390 px and 768 px. This UI fix, the dashboard-feedback fix, and the archive-aware SQL change have **not** been deployed to Vercel.
+- **Still unverified on the live project:** the full RLS regression matrix, Realtime delivery, and archive restrictions against the deployed Supabase database. The disposable workflow content created in CNN023 also remains published pending cleanup confirmation.
 
 ## 12. Post-setup test checklist
 
@@ -204,4 +205,4 @@ Nothing else is mocked: authentication, data, files and real-time updates all us
 
 ## 13. AI use and research
 
-AI assistance was used to inspect and extend the existing source, prepare the multi-course migration and client workflows, update documentation, and identify validation gaps. It was not used to invent competitor research, screenshots, interviews, cloud test results or notification-delivery claims. A manual competitor-research template and remaining evidence collection are in [research/README.md](research/README.md).
+AI assistance was used to inspect and extend the existing source, prepare the multi-course migration and client workflows, update documentation, and identify validation gaps. Competitor desk research cites official product documentation; one Moodle demo screenshot was captured and annotated. No Canvas/Blackboard hands-on observations, comparative usability sessions, or shared interaction problem are claimed. Remaining evidence collection is in [research/README.md](research/README.md).

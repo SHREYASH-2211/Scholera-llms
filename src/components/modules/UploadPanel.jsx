@@ -41,7 +41,7 @@ function UploadQueueItem({ item, onRetry, onDismiss }) {
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {item.isRetryable && (
-              <Button size="sm" icon={RotateCcw} onClick={() => onRetry(item.id)}>
+              <Button size="sm" icon={RotateCcw} onClick={() => onRetry(item.id)} className="scroll-mt-24 scroll-mb-24">
                 Retry upload
               </Button>
             )}

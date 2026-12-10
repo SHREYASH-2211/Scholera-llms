@@ -54,7 +54,7 @@ export default function ProfessorModuleCard({ module, materials, isExpanded, isC
           Upload files
         </Button>
         {isDraft ? (
-          <Button size="sm" variant="primary" icon={Send} onClick={onPublish}>
+          <Button size="sm" variant="primary" icon={Send} onClick={onPublish} className="scroll-mt-24 scroll-mb-24">
             Publish
           </Button>
         ) : (
