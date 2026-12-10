@@ -1,0 +1,92 @@
+import { useState } from 'react'
+import { CheckCircle2, RotateCcw, Upload, X, XCircle } from 'lucide-react'
+import Button from '../ui/Button'
+import { ProgressBar } from '../ui/Feedback'
+import { formatFileSize } from '../../lib/format'
+import { MAX_FILE_SIZE_LABEL, SUPPORTED_FORMATS_TEXT } from '../../lib/fileTypes'
+
+function UploadQueueItem({ item, onRetry, onDismiss }) {
+  return (
+    <li className="rounded border border-line bg-white p-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="break-words text-sm font-medium text-ink">{item.file.name}</p>
+          <p className="text-xs text-muted">{formatFileSize(item.file.size)}</p>
+        </div>
+        {item.status === 'done' && (
+          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-success">
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            Uploaded
+          </span>
+        )}
+      </div>
+
+      {item.status === 'uploading' && (
+        <div className="mt-2">
+          <ProgressBar percent={item.progress} label={`Uploading ${item.file.name}`} />
+          <p role="status" className="mt-1 text-xs text-muted">
+            {typeof item.progress === 'number' ? `Uploading… ${item.progress}%` : 'Uploading… (progress cannot be measured)'}
+          </p>
+        </div>
+      )}
+
+      {item.status === 'failed' && (
+        <div role="alert" className="mt-2 rounded border border-danger bg-danger-bg p-2.5">
+          <p className="flex items-start gap-1.5 text-sm text-ink">
+            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
+            <span>
+              <span className="font-semibold">Upload failed. </span>
+              {item.errorMessage}
+            </span>
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {item.isRetryable && (
+              <Button size="sm" icon={RotateCcw} onClick={() => onRetry(item.id)}>
+                Retry upload
+              </Button>
+            )}
+            <Button size="sm" icon={X} onClick={() => onDismiss(item.id)}>
+              Dismiss
+            </Button>
+          </div>
+        </div>
+      )}
+    </li>
+  )
+}
+
+export default function UploadPanel({ moduleTitle, queueItems, onChooseFiles, onDropFiles, onRetry, onDismiss }) {
+  const [isDraggingOver, setIsDraggingOver] = useState(false)
+
+  return (
+    <div className="space-y-2">
+      <div
+        onDragOver={(event) => {
+          event.preventDefault()
+          setIsDraggingOver(true)
+        }}
+        onDragLeave={() => setIsDraggingOver(false)}
+        onDrop={(event) => {
+          event.preventDefault()
+          setIsDraggingOver(false)
+          if (event.dataTransfer.files.length) onDropFiles(event.dataTransfer.files)
+        }}
+        className={`flex flex-col items-start gap-2 rounded border border-dashed px-3 py-3 sm:flex-row sm:items-center ${isDraggingOver ? 'border-navy bg-navy-50' : 'border-line bg-surface'}`}
+      >
+        <Button icon={Upload} onClick={onChooseFiles} aria-label={`Choose files to upload to ${moduleTitle}`}>
+          Choose files
+        </Button>
+        <p className="text-xs leading-relaxed text-muted">
+          or drop files here. {SUPPORTED_FORMATS_TEXT}, up to {MAX_FILE_SIZE_LABEL} each.
+        </p>
+      </div>
+      {queueItems.length > 0 && (
+        <ul aria-label="Uploads" className="space-y-2">
+          {queueItems.map((item) => (
+            <UploadQueueItem key={item.id} item={item} onRetry={onRetry} onDismiss={onDismiss} />
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

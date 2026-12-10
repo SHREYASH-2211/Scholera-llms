@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "b0000000-0000-4000-8000-000000000101",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3287
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000102",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37594
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000103",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 37007
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000104",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2610
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000105",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 36183
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000106",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36885
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000107",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2879
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000108",
+  "module_id": "a0000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "file_name": "W01-Introduction-to-DBMS-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 14864
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000201",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3157
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000202",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37471
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000203",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 37020
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000204",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2545
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000205",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 32020
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000206",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36933
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000207",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2767
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000208",
+  "module_id": "a0000000-0000-4000-8000-000000000002",
+  "week": 2,
+  "file_name": "W02-Relational-Model-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 12798
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000301",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3162
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000302",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37442
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000303",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36981
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000304",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2598
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000305",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 32312
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000306",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36938
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000307",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2807
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000308",
+  "module_id": "a0000000-0000-4000-8000-000000000003",
+  "week": 3,
+  "file_name": "W03-ER-Diagrams-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13224
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000401",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3136
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000402",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37457
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000403",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36990
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000404",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2587
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000405",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 34948
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000406",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36934
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000407",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2799
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000408",
+  "module_id": "a0000000-0000-4000-8000-000000000004",
+  "week": 4,
+  "file_name": "W04-Relational-Algebra-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13794
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000501",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3207
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000502",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37497
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000503",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36978
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000504",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2581
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000505",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 32899
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000506",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36910
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000507",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2821
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000508",
+  "module_id": "a0000000-0000-4000-8000-000000000005",
+  "week": 5,
+  "file_name": "W05-SQL-Fundamentals-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13023
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000601",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3131
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000602",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37435
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000603",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36961
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000604",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2594
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000605",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 34478
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000606",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36929
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000607",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2812
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000608",
+  "module_id": "a0000000-0000-4000-8000-000000000006",
+  "week": 6,
+  "file_name": "W06-Advanced-SQL-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13607
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000701",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3113
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000702",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37436
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000703",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36944
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000704",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2604
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000705",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 34759
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000706",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36889
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000707",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2789
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000708",
+  "module_id": "a0000000-0000-4000-8000-000000000007",
+  "week": 7,
+  "file_name": "W07-Joins-and-Subqueries-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13482
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000801",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3161
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000802",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37444
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000803",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 37007
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000804",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2569
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000805",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 33606
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000806",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36931
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000807",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2784
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000808",
+  "module_id": "a0000000-0000-4000-8000-000000000008",
+  "week": 8,
+  "file_name": "W08-Normalization-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 14039
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000901",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3148
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000902",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37421
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000903",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36979
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000904",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2541
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000905",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 31075
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000906",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36883
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000907",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2730
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000000908",
+  "module_id": "a0000000-0000-4000-8000-000000000009",
+  "week": 9,
+  "file_name": "W09-Transactions-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 12437
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001001",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3183
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001002",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37472
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001003",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36973
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001004",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2613
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001005",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 36667
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001006",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36891
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001007",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2830
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001008",
+  "module_id": "a0000000-0000-4000-8000-000000000010",
+  "week": 10,
+  "file_name": "W10-Concurrency-Control-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 14502
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001101",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3116
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001102",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37382
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001103",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36961
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001104",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2553
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001105",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 30514
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001106",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36926
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001107",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2760
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001108",
+  "module_id": "a0000000-0000-4000-8000-000000000011",
+  "week": 11,
+  "file_name": "W11-Indexing-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 12769
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001201",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3197
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001202",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37486
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001203",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36990
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001204",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2608
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001205",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 36647
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001206",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36919
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001207",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2835
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001208",
+  "module_id": "a0000000-0000-4000-8000-000000000012",
+  "week": 12,
+  "file_name": "W12-Query-Optimization-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 14932
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001301",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3155
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001302",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37468
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001303",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36979
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001304",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2610
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001305",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 38464
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001306",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36917
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001307",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2805
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001308",
+  "module_id": "a0000000-0000-4000-8000-000000000013",
+  "week": 13,
+  "file_name": "W13-Distributed-Databases-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 15260
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001401",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3176
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001402",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37463
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001403",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36963
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001404",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2598
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001405",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 36025
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001406",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36922
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001407",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2822
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001408",
+  "module_id": "a0000000-0000-4000-8000-000000000014",
+  "week": 14,
+  "file_name": "W14-Database-Security-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 14926
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001501",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Lecture-Notes.pdf",
+  "label": "Lecture Notes",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 3251
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001502",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Lecture-Slides.pptx",
+  "label": "Lecture Slides",
+  "file_type": "pptx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "size_bytes": 37504
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001503",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Worksheet.docx",
+  "label": "Worksheet",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36975
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001504",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Reading-Guide.pdf",
+  "label": "Reading Guide",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2603
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001505",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Concept-Diagram.png",
+  "label": "Concept Diagram",
+  "file_type": "image",
+  "mime_type": "image/png",
+  "size_bytes": 32067
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001506",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Lab-Exercise.docx",
+  "label": "Lab Exercise",
+  "file_type": "docx",
+  "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "size_bytes": 36889
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001507",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Quick-Reference-Sheet.pdf",
+  "label": "Quick Reference Sheet",
+  "file_type": "pdf",
+  "mime_type": "application/pdf",
+  "size_bytes": 2875
+ },
+ {
+  "id": "b0000000-0000-4000-8000-000000001508",
+  "module_id": "a0000000-0000-4000-8000-000000000015",
+  "week": 15,
+  "file_name": "W15-Final-Revision-Overview-Clip.mp4",
+  "label": "Overview Clip",
+  "file_type": "video",
+  "mime_type": "video/mp4",
+  "size_bytes": 13040
+ }
+]
