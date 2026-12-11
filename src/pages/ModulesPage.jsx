@@ -4,7 +4,6 @@ import { useCourse } from '../context/CourseContext'
 import ProfessorModulesView from '../components/modules/ProfessorModulesView'
 import StudentModulesView from '../components/modules/StudentModulesView'
 
-// The view is chosen from the role stored in the database, never from a client-side selector.
 export default function ModulesPage() {
   const { isProfessor } = useAuth()
   const { course } = useCourse()

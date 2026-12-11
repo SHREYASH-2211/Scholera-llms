@@ -17,7 +17,6 @@ export async function fetchMaterials(courseId) {
   )
 }
 
-/** Returns an error message when the file cannot be uploaded, otherwise null. */
 export function validateFileForUpload(file) {
   if (!classifyFileName(file.name)) {
     return `"${file.name}" is not a supported format. Use ${SUPPORTED_FORMATS_TEXT}.`
@@ -31,12 +30,6 @@ export function validateFileForUpload(file) {
 
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 
-/**
- * Upload order keeps storage and database consistent:
- *  1. upload the object, 2. insert the metadata row,
- *  3. if the insert fails, remove the object again (and report it if that also fails).
- * With simulateFailure the network is never touched, so real data cannot be corrupted.
- */
 export async function uploadMaterial({ courseId, moduleId, file, userId, onProgress, simulateFailure = false }) {
   const invalid = validateFileForUpload(file)
   if (invalid) throw new Error(invalid)
@@ -80,10 +73,6 @@ export async function uploadMaterial({ courseId, moduleId, file, userId, onProgr
   return data
 }
 
-/**
- * Deletes the database row first, then the stored object. If the second step fails
- * the row is already gone, so students never see a broken link; the orphan is reported.
- */
 export async function removeMaterial(material) {
   const { error } = await supabase.from('materials').delete().eq('id', material.id)
   if (error) throw error

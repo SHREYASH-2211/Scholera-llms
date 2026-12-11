@@ -43,7 +43,6 @@ export async function updateModule(moduleId, { title, description, weekNumber })
   return data
 }
 
-/** Removes the module (its materials cascade in the database), then the stored files. */
 export async function deleteModule(moduleId) {
   const { data: materialRows, error: lookupError } = await supabase
     .from('materials')
@@ -63,7 +62,6 @@ export async function unpublishModule(moduleId) {
   if (error) throw error
 }
 
-/** One database transaction: publishes the module and, optionally, creates its announcement. */
 export async function publishModule(moduleId, { announce = false, announcementTitle = null, announcementBody = null } = {}) {
   const { data, error } = await supabase.rpc('publish_module', {
     p_module_id: moduleId,

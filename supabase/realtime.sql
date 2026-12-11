@@ -1,15 +1,3 @@
--- =====================================================================
--- Scholera: Supabase Realtime migration (run AFTER schema.sql; safe to re-run)
---
--- Adds the tables the app listens to into the `supabase_realtime` publication.
--- Realtime applies each subscriber's Row Level Security policies to INSERT and
--- UPDATE events, so a student only receives changes to rows they may read
--- (published modules, their materials, published announcements, own receipts).
---
--- REPLICA IDENTITY FULL makes UPDATE/DELETE events carry the previous row, which
--- lets the app tell "draft -> published" from an edit to something already published.
--- =====================================================================
-
 do $$
 begin
   if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then

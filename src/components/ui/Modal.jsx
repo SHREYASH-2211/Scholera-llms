@@ -5,7 +5,6 @@ import Banner from './Feedback'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-/** Accessible modal: focus moves in, Tab is trapped, Escape closes, focus returns on close. */
 export default function Modal({ isOpen, onClose, title, children, footer, size = 'md', isBusy = false }) {
   const titleId = useId()
   const panelRef = useRef(null)
@@ -44,7 +43,7 @@ export default function Modal({ isOpen, onClose, title, children, footer, size =
       document.body.style.overflow = previousOverflow
       previouslyFocused?.focus?.()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [isOpen])
 
   if (!isOpen) return null
@@ -80,7 +79,6 @@ export default function Modal({ isOpen, onClose, title, children, footer, size =
   )
 }
 
-/** Confirmation dialog that shows progress and keeps the dialog open with an error if the action fails. */
 export function ConfirmDialog({ isOpen, onClose, onConfirm, title, message, confirmLabel = 'Confirm', isDanger = false, isBusy = false, errorMessage = '', children }) {
   return (
     <Modal

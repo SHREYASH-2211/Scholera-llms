@@ -2,10 +2,6 @@ import { useCallback, useRef, useState } from 'react'
 import { uploadMaterial, validateFileForUpload } from '../services/materialService'
 import { describeError } from '../lib/format'
 
-/**
- * Tracks uploads per module. Each item is: uploading (with real or indeterminate progress),
- * done, or failed (retryable unless the file itself was invalid).
- */
 export default function useUploadQueue({ courseId, userId, simulateFailure, onUploaded, onPdfUploaded }) {
   const [items, setItems] = useState([])
   const inFlightIds = useRef(new Set())
@@ -42,7 +38,7 @@ export default function useUploadQueue({ courseId, userId, simulateFailure, onUp
 
   const runUpload = useCallback(
     async (item) => {
-      if (inFlightIds.current.has(item.id)) return // prevents duplicate submissions
+      if (inFlightIds.current.has(item.id)) return
       inFlightIds.current.add(item.id)
       patchItem(item.id, { status: 'uploading', progress: 0, errorMessage: '' })
       try {

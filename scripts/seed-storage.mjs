@@ -1,23 +1,5 @@
 #!/usr/bin/env node
-/**
- * Uploads the 120 demonstration files to the private `course-materials` bucket
- * and inserts their metadata rows into `public.materials`.
- *
- * Order matters for consistency: the file is uploaded FIRST and the metadata row
- * is inserted only afterwards, so no row ever points at a missing object.
- * If the insert fails, the uploaded object is removed again.
- *
- * Safe to re-run: materials that already exist are skipped, and existing storage
- * objects are never overwritten (upsert is disabled).
- *
- * Authentication: signs in as the professor demo account using the public
- * publishable key. No service-role key is needed or used. Provide the password at
- * run time (it is never stored in this repository):
- *
- *   SEED_PROFESSOR_PASSWORD='...' npm run seed:storage
- *
- * Requires `schema.sql` and `seed.sql` to have been executed first.
- */
+
 import { createClient } from '@supabase/supabase-js'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -45,7 +27,6 @@ if (!password) fail("Set SEED_PROFESSOR_PASSWORD, e.g.  SEED_PROFESSOR_PASSWORD=
 
 const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 
-/** Same sanitising rule as the web app so paths are always storage-safe. */
 function toStorageFileName(name) {
   return name.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '_')
 }
@@ -74,7 +55,6 @@ async function fetchAllRows(queryForPage) {
   return rows
 }
 
-// Confirm the course and modules exist (seed.sql must have run) and the professor is a member.
 let modules
 try {
   modules = await fetchAllRows((start, end) =>
@@ -114,14 +94,13 @@ for (const item of manifest) {
   const { error: uploadError } = await supabase.storage
     .from(BUCKET)
     .upload(storagePath, fileBytes, { contentType: item.mime_type, upsert: false })
-  // "already exists" means an earlier run uploaded the file but did not insert the row: continue.
+
   const alreadyUploaded = uploadError && /already exists|Duplicate/i.test(uploadError.message)
   if (uploadError && !alreadyUploaded) {
     failures.push(`${item.file_name}: upload failed (${uploadError.message})`)
     continue
   }
 
-  // Spread upload dates across the semester so only the current week shows as "New".
   const weeksAgo = CURRENT_WEEK - item.week
   const createdAt = new Date(Date.now() - weeksAgo * 7 * DAY_MS - (item.id.slice(-2) * 60 * 60 * 1000)).toISOString()
 
@@ -140,7 +119,7 @@ for (const item of manifest) {
   })
 
   if (insertError) {
-    // Keep database and storage consistent: remove the object we just uploaded.
+
     if (!alreadyUploaded) await supabase.storage.from(BUCKET).remove([storagePath])
     failures.push(`${item.file_name}: metadata insert failed (${insertError.message})`)
     continue

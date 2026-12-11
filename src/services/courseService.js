@@ -14,7 +14,6 @@ export async function fetchCourses() {
   )
 }
 
-/** Demonstration enrolment figure versus real accounts that can sign in. */
 export async function fetchAccountCounts(courseId) {
   const { data, error } = await supabase.rpc('course_account_counts', { p_course_id: courseId })
   if (error) throw error
@@ -69,7 +68,6 @@ export async function unarchiveCourse(courseId) {
   if (error) throw error
 }
 
-/** Removes stored course files while the professor still owns the course, then deletes the course row. */
 export async function deleteCourse(courseId) {
   const materialRows = await fetchAllPages((start, end) =>
     supabase

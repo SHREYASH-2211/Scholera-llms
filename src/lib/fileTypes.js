@@ -55,7 +55,6 @@ export function getExtension(fileName) {
   return dotIndex === -1 ? '' : fileName.slice(dotIndex + 1).toLowerCase()
 }
 
-/** Returns one of pdf | pptx | docx | image | video, or null when unsupported. */
 export function classifyFileName(fileName) {
   return EXTENSION_TO_TYPE[getExtension(fileName)] ?? null
 }
@@ -68,7 +67,6 @@ export function canPreview(fileType) {
   return fileType === 'pdf' || fileType === 'image' || fileType === 'video'
 }
 
-/** Storage-safe object name. The original name is kept in the database for display. */
 export function toStorageFileName(fileName) {
   return fileName
     .normalize('NFKD')

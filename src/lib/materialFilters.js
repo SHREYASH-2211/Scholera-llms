@@ -1,6 +1,5 @@
 const normalise = (text) => text.toLowerCase().replace(/[-_.]+/g, ' ')
 
-/** Searches file names, module titles and "week N". Every typed word must match. */
 export function filterMaterials(materials, modulesById, query, typeFilter) {
   const terms = normalise(query.trim()).split(/\s+/).filter(Boolean)
   return materials

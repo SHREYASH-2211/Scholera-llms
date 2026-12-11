@@ -1,6 +1,3 @@
--- Scholera multi-course extension. Run AFTER schema.sql and seed.sql.
--- Adds course ownership and secure discovery/enrollment without replacing content.
-
 alter table public.courses
   add column if not exists owner_id uuid references public.profiles (id) on delete set null,
   add column if not exists semester text not null default 'Semester',
@@ -42,7 +39,6 @@ alter table public.course_enrollment_codes enable row level security;
 alter table public.course_enrollment_attempts enable row level security;
 revoke all on public.course_enrollment_codes, public.course_enrollment_attempts from anon, authenticated;
 
--- Existing courses receive fresh random codes. Their existing enrollments/content are untouched.
 do $$
 declare
   course_row record;
@@ -409,7 +405,6 @@ begin
 end;
 $$;
 
--- Course rows are visible to active students and authorised course professors.
 drop policy if exists "courses: members read" on public.courses;
 create policy "courses: members read" on public.courses
   for select to authenticated
@@ -418,7 +413,6 @@ create policy "courses: members read" on public.courses
     or (archived_at is null and public.is_course_member(id))
   );
 
--- Students may leave only their own active enrollment. Membership creation is RPC-only.
 drop policy if exists "course_members: read own" on public.course_members;
 drop policy if exists "course_members: read own or managed" on public.course_members;
 create policy "course_members: read own or managed" on public.course_members
@@ -487,4 +481,3 @@ revoke all on function
   public.course_dashboard_summary(uuid),
   public.list_course_students(uuid)
 from public, anon;
-

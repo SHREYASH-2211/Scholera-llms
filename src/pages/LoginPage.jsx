@@ -24,7 +24,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (isSubmitting) return // prevents duplicate submissions
+    if (isSubmitting) return
     setIsSubmitting(true)
     setErrorMessage('')
     try {

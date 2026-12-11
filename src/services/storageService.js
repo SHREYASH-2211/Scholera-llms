@@ -3,11 +3,6 @@ import { STORAGE_BUCKET } from '../lib/fileTypes'
 
 const encodePath = (objectPath) => objectPath.split('/').map(encodeURIComponent).join('/')
 
-/**
- * Uploads one object with real progress events (XMLHttpRequest exposes them; fetch does not).
- * onProgress receives a percentage 0-100, or null when the browser cannot measure it.
- * Uses the signed-in user's access token, so Storage policies decide whether it is allowed.
- */
 export async function uploadObjectWithProgress({ objectPath, file, contentType, onProgress }) {
   const { data } = await supabase.auth.getSession()
   const accessToken = data.session?.access_token
@@ -35,7 +30,7 @@ export async function uploadObjectWithProgress({ objectPath, file, contentType, 
         const body = JSON.parse(request.responseText)
         message = body.message || body.error || message
       } catch {
-        /* keep default message */
+
       }
       if (request.status === 403 || /row-level security/i.test(message)) {
         message = 'You are not allowed to upload files to this course.'
@@ -51,7 +46,6 @@ export async function uploadObjectWithProgress({ objectPath, file, contentType, 
   })
 }
 
-/** Returns the paths that could NOT be removed, so callers can report orphans honestly. */
 export async function removeStorageObjects(objectPaths) {
   if (!objectPaths.length) return []
   const { data, error } = await supabase.storage.from(STORAGE_BUCKET).remove(objectPaths)
@@ -60,7 +54,6 @@ export async function removeStorageObjects(objectPaths) {
   return objectPaths.filter((objectPath) => !removed.has(objectPath))
 }
 
-/** Short-lived signed URL (60 s for downloads, 5 min for previews). */
 export async function createSignedUrl(objectPath, { downloadAs, expiresInSeconds = 60 } = {}) {
   const options = downloadAs ? { download: downloadAs } : undefined
   const { data, error } = await supabase.storage

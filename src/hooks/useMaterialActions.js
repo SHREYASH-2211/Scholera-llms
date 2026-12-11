@@ -12,7 +12,6 @@ function startBrowserDownload(url, fileName) {
   link.remove()
 }
 
-/** Downloads use a 60-second signed URL generated for the signed-in user; nothing is public. */
 export default function useMaterialActions() {
   const [previewMaterial, setPreviewMaterial] = useState(null)
   const [downloadingId, setDownloadingId] = useState(null)

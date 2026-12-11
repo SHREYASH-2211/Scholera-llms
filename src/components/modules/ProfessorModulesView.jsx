@@ -32,9 +32,9 @@ export default function ProfessorModulesView() {
 
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
-  const [statusFilter, setStatusFilter] = useState('all') // all | published | draft
-  const [notice, setNotice] = useState(null) // { variant, title, text }
-  const [moduleForm, setModuleForm] = useState(null) // { module } | { module: null }
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [notice, setNotice] = useState(null)
+  const [moduleForm, setModuleForm] = useState(null)
   const [publishTarget, setPublishTarget] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [unpublishTarget, setUnpublishTarget] = useState(null)
@@ -94,7 +94,6 @@ export default function ProfessorModulesView() {
     setConfirmState({ isBusy: false, errorMessage: '' })
   }
 
-  /** Runs a confirmed action; keeps the dialog open with an error message if it fails. */
   const runConfirmed = async (action) => {
     if (confirmState.isBusy) return
     setConfirmState({ isBusy: true, errorMessage: '' })

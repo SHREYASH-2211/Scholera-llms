@@ -1,21 +1,3 @@
--- =====================================================================
--- Scholera: demonstration data (run AFTER schema.sql; safe to re-run)
---
--- This file creates courses, memberships, 15 modules and sample
--- announcements. Every statement uses fixed IDs + ON CONFLICT DO NOTHING,
--- so re-running never duplicates rows or overwrites edits you made in the app.
---
--- The 120 learning materials are NOT inserted here. Each one needs a real
--- file in Storage, so `npm run seed:storage` uploads the file first and
--- only then inserts its metadata row. That way no row ever points at a
--- missing object. See README.md, "Sample data setup".
--- =====================================================================
-
--- ---------------------------------------------------------------------
--- Courses
--- demo_enrollment_count is a demonstration figure (a class of 200).
--- Only the real accounts listed in role_assignments can sign in.
--- ---------------------------------------------------------------------
 insert into public.courses
   (id, code, title, term, description, current_week, total_weeks, demo_enrollment_count, is_empty_demo)
 values
@@ -25,9 +7,6 @@ values
    'A new course with no content yet. Used to demonstrate the empty-course state.', 1, 15, 0, true)
 on conflict (id) do nothing;
 
--- ---------------------------------------------------------------------
--- Memberships for the two real demo accounts (matched by email)
--- ---------------------------------------------------------------------
 insert into public.course_members (course_id, user_id, member_role)
 select c.id, p.id, p.role
 from public.profiles p
@@ -36,10 +15,6 @@ where p.email in ('professor@example.com', 'student@example.com')
   and c.id in ('c0000000-0000-4000-8000-000000000301', 'c0000000-0000-4000-8000-000000000000')
 on conflict (course_id, user_id) do nothing;
 
--- ---------------------------------------------------------------------
--- 15 modules. Weeks 1-14 are published; week 15 is a draft.
--- Published dates are relative to "now" so week 14 always looks current.
--- ---------------------------------------------------------------------
 insert into public.modules (id, course_id, week_number, title, description, status, published_at)
 values
   ('a0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000301', 1,  'Introduction to DBMS',      'What a database management system does, file systems versus DBMS, and the three-schema architecture.', 'published', now() - interval '91 days'),
@@ -59,9 +34,6 @@ values
   ('a0000000-0000-4000-8000-000000000015', 'c0000000-0000-4000-8000-000000000301', 15, 'Final Revision',            'Revision guide, practice papers and exam-technique notes. Draft until the final lecture.',              'draft',     null)
 on conflict (id) do nothing;
 
--- ---------------------------------------------------------------------
--- Sample announcements (five published, one draft)
--- ---------------------------------------------------------------------
 insert into public.announcements
   (id, course_id, module_id, title, body, status, published_at, created_by, created_at)
 select v.id, 'c0000000-0000-4000-8000-000000000301', v.module_id, v.title, v.body, v.status, v.published_at,
@@ -94,9 +66,6 @@ from (values
 ) as v(id, module_id, title, body, status, published_at)
 on conflict (id) do nothing;
 
--- ---------------------------------------------------------------------
--- Show both read and unread states for the demo student
--- ---------------------------------------------------------------------
 insert into public.read_receipts (announcement_id, user_id)
 select a.id, p.id
 from public.announcements a

@@ -13,13 +13,6 @@ import { describeError, formatDateTime } from '../../lib/format'
 
 const timeFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' })
 
-/**
- * Publication states:
- *  confirming  -> confirmation dialog (explains the audience)
- *  publishing  -> loading indicator, buttons disabled (no duplicate submissions)
- *  success     -> success message with the publication timestamp
- *  failed      -> error message; the typed content is untouched and can be retried
- */
 export default function AnnouncementEditor({ course, studentCountLabel, initialAnnouncement, publishedModules, onBack, onIdChange, onChanged, onDeleted, onDirtyChange }) {
   const { simulatePublishFailure } = useDemoMode()
   const [currentId, setCurrentId] = useState(initialAnnouncement?.id ?? null)
@@ -38,7 +31,7 @@ export default function AnnouncementEditor({ course, studentCountLabel, initialA
   const [isSavingDraft, setIsSavingDraft] = useState(false)
   const [saveMessage, setSaveMessage] = useState('')
   const [formError, setFormError] = useState('')
-  const [publishPhase, setPublishPhase] = useState('idle') // idle | confirming | publishing | failed
+  const [publishPhase, setPublishPhase] = useState('idle')
   const [publishError, setPublishError] = useState('')
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [deleteState, setDeleteState] = useState({ isBusy: false, errorMessage: '' })

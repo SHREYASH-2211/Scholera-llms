@@ -7,7 +7,6 @@ const BANNER_STYLES = {
   error: { classes: 'border-line border-l-danger bg-danger-bg text-ink', iconClass: 'text-danger', Icon: XCircle, label: 'Error' },
 }
 
-/** Status is carried by an icon and a text label as well as colour. */
 export default function Banner({ variant = 'info', title, children, onDismiss, action }) {
   const { classes, iconClass, Icon, label } = BANNER_STYLES[variant]
   return (
@@ -61,7 +60,6 @@ export function EmptyState({ icon: Icon, title, children, action }) {
   )
 }
 
-/** Determinate when `percent` is a number; indeterminate (no invented percentage) when it is null. */
 export function ProgressBar({ percent, label }) {
   const isDeterminate = typeof percent === 'number'
   return (

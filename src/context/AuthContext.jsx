@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
       .finally(() => {
         if (isActive) setIsLoading(false)
       })
-    // Only store the session in the callback; never call Supabase from inside it.
+
     const unsubscribe = subscribeToAuthChanges((nextSession) => setSession(nextSession))
     return () => {
       isActive = false

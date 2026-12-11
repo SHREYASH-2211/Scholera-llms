@@ -23,7 +23,7 @@ export function CourseProvider({ children }) {
   const [announcements, setAnnouncements] = useState([])
   const [readAnnouncementIds, setReadAnnouncementIds] = useState(() => new Set())
   const [accountCounts, setAccountCounts] = useState(null)
-  const [status, setStatus] = useState('loading') // loading | ready | error
+  const [status, setStatus] = useState('loading')
   const [errorMessage, setErrorMessage] = useState('')
   const requestCounter = useRef(0)
   const selectedCourseIdRef = useRef(null)
@@ -63,7 +63,7 @@ export function CourseProvider({ children }) {
           ])
           ;[nextModules, nextMaterials, nextAnnouncements, nextReadIds, nextCounts] = results
         }
-        if (requestId !== requestCounter.current) return // a newer request superseded this one
+        if (requestId !== requestCounter.current) return
 
         setCourses(loadedCourses)
         selectedCourseIdRef.current = activeCourseId
@@ -78,7 +78,7 @@ export function CourseProvider({ children }) {
         setStatus('ready')
       } catch (error) {
         if (requestId !== requestCounter.current) return
-        // A failed background refresh must not replace a page that is already showing data.
+
         if (silent && statusRef.current === 'ready' && !simulateConnectionFailure) return
         setErrorMessage(
           isMissingMultiCourseMigration(error)

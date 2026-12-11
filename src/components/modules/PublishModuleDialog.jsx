@@ -5,10 +5,6 @@ import Banner from '../ui/Feedback'
 import { Checkbox, TextArea, TextField } from '../ui/FormFields'
 import { describeError, pluralise } from '../../lib/format'
 
-/**
- * "Publish and announce": one optional checkbox lets the professor write the announcement
- * inside the publishing step. The database function publishes both in a single transaction.
- */
 export default function PublishModuleDialog({ module, materialCount, studentCountLabel, onClose, onPublish }) {
   const [shouldAnnounce, setShouldAnnounce] = useState(false)
   const [title, setTitle] = useState(`New materials: Week ${module.week_number}, ${module.title}`)

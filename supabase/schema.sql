@@ -1,15 +1,3 @@
--- =====================================================================
--- Scholera: database schema, Row Level Security and Storage policies
--- Run this whole file once in the Supabase SQL Editor (safe to re-run).
--- Prerequisites: the private bucket `course-materials` and the two
--- Authentication users (professor@example.com, student@example.com) exist.
--- =====================================================================
-
--- ---------------------------------------------------------------------
--- 1. Trusted role configuration (database-side only)
---    Roles come from this table. It has RLS enabled and NO policies, so
---    the browser (anon / authenticated keys) can never read or change it.
--- ---------------------------------------------------------------------
 create table if not exists public.role_assignments (
   email        text primary key,
   role         text not null check (role in ('professor', 'student')),
@@ -25,9 +13,6 @@ insert into public.role_assignments (email, role, display_name) values
 on conflict (email) do update
   set role = excluded.role, display_name = excluded.display_name;
 
--- ---------------------------------------------------------------------
--- 2. Tables
--- ---------------------------------------------------------------------
 create table if not exists public.profiles (
   id          uuid primary key references auth.users (id) on delete cascade,
   email       text not null,
@@ -44,7 +29,7 @@ create table if not exists public.courses (
   description               text not null default '',
   current_week              int  not null default 1 check (current_week between 1 and 52),
   total_weeks               int  not null default 15 check (total_weeks between 1 and 52),
-  -- Demonstration figure only. It is NOT the number of real accounts.
+
   demo_enrollment_count     int  not null default 0 check (demo_enrollment_count >= 0),
   is_empty_demo             boolean not null default false,
   created_at                timestamptz not null default now()
@@ -87,7 +72,7 @@ create table if not exists public.materials (
   created_at    timestamptz not null default now(),
   foreign key (module_id, course_id)
     references public.modules (id, course_id) on delete cascade,
-  -- Unique, structured storage path: <course_id>/<module_id>/<material_id>/<file>
+
   check (storage_path like course_id::text || '/' || module_id::text || '/' || id::text || '/%')
 );
 
@@ -113,9 +98,6 @@ create table if not exists public.read_receipts (
   primary key (announcement_id, user_id)
 );
 
--- ---------------------------------------------------------------------
--- 3. Indexes
--- ---------------------------------------------------------------------
 create index if not exists idx_course_members_user      on public.course_members (user_id);
 create index if not exists idx_modules_course_week     on public.modules (course_id, week_number);
 create index if not exists idx_materials_module        on public.materials (module_id);
@@ -124,9 +106,6 @@ create index if not exists idx_announcements_course    on public.announcements (
 create index if not exists idx_announcements_module    on public.announcements (module_id);
 create index if not exists idx_read_receipts_user      on public.read_receipts (user_id);
 
--- ---------------------------------------------------------------------
--- 4. Trigger functions
--- ---------------------------------------------------------------------
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql as $$
 begin
@@ -143,7 +122,6 @@ drop trigger if exists trg_announcements_touch on public.announcements;
 create trigger trg_announcements_touch before update on public.announcements
   for each row execute function public.touch_updated_at();
 
--- Keeps status and published_at consistent. The server clock is the source of truth.
 create or replace function public.sync_published_at()
 returns trigger language plpgsql as $$
 begin
@@ -166,7 +144,6 @@ drop trigger if exists trg_announcements_published_at on public.announcements;
 create trigger trg_announcements_published_at before insert or update on public.announcements
   for each row execute function public.sync_published_at();
 
--- Announcements may only be linked to PUBLISHED modules (checked when the link is set or changed).
 create or replace function public.require_published_module_link()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
@@ -188,7 +165,6 @@ drop trigger if exists trg_announcements_module_link on public.announcements;
 create trigger trg_announcements_module_link before insert or update on public.announcements
   for each row execute function public.require_published_module_link();
 
--- Profiles are created automatically for accounts listed in role_assignments.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
@@ -208,7 +184,6 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Backfill profiles for the accounts that already exist.
 insert into public.profiles (id, email, full_name, role)
 select u.id, u.email, ra.display_name, ra.role
 from auth.users u
@@ -216,9 +191,6 @@ join public.role_assignments ra on lower(ra.email) = lower(u.email)
 on conflict (id) do update
   set role = excluded.role, full_name = excluded.full_name, email = excluded.email;
 
--- ---------------------------------------------------------------------
--- 5. Authorisation helpers (SECURITY DEFINER so policies do not recurse)
--- ---------------------------------------------------------------------
 create or replace function public.is_course_professor(p_course_id uuid)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -240,7 +212,6 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
--- Compatible with both the base schema and multi_course.sql's optional archived_at column.
 create or replace function public.is_course_active(p_course_id uuid)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -266,7 +237,6 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
--- Used by storage policies: parses the course id from the first path segment.
 create or replace function public.storage_course_id(p_object_name text)
 returns uuid language plpgsql immutable set search_path = public as $$
 begin
@@ -276,7 +246,6 @@ exception when others then
 end;
 $$;
 
--- True when the object belongs to a PUBLISHED module of a course the caller belongs to.
 create or replace function public.can_read_material_object(p_object_name text)
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (
@@ -290,7 +259,6 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 
--- Demonstration enrolment figure vs real authenticated accounts.
 create or replace function public.course_account_counts(p_course_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $$
 begin
@@ -311,9 +279,6 @@ begin
 end;
 $$;
 
--- ---------------------------------------------------------------------
--- 6. "Publish and announce": one transaction, professor-only
--- ---------------------------------------------------------------------
 create or replace function public.publish_module(
   p_module_id          uuid,
   p_announce           boolean default false,
@@ -355,9 +320,6 @@ begin
 end;
 $$;
 
--- ---------------------------------------------------------------------
--- 7. Privileges and Row Level Security
--- ---------------------------------------------------------------------
 revoke all on all tables in schema public from anon;
 revoke all on all functions in schema public from public, anon;
 
@@ -367,7 +329,6 @@ grant select on public.profiles, public.courses, public.course_members,
 grant insert, update, delete on public.modules, public.materials, public.announcements to authenticated;
 grant insert, delete on public.read_receipts to authenticated;
 
--- Profiles: users may read their own row and change ONLY their display name.
 revoke update on public.profiles from authenticated;
 grant update (full_name) on public.profiles to authenticated;
 
@@ -387,7 +348,6 @@ alter table public.materials      enable row level security;
 alter table public.announcements  enable row level security;
 alter table public.read_receipts  enable row level security;
 
--- profiles
 drop policy if exists "profiles: read own" on public.profiles;
 create policy "profiles: read own" on public.profiles
   for select to authenticated using (id = auth.uid());
@@ -396,7 +356,6 @@ drop policy if exists "profiles: update own name" on public.profiles;
 create policy "profiles: update own name" on public.profiles
   for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
--- courses (read-only for clients)
 drop policy if exists "courses: members read" on public.courses;
 create policy "courses: members read" on public.courses
   for select to authenticated
@@ -405,12 +364,10 @@ create policy "courses: members read" on public.courses
     or (public.is_course_member(id) and public.is_course_active(id))
   );
 
--- course_members (read-only; users see only their own memberships)
 drop policy if exists "course_members: read own" on public.course_members;
 create policy "course_members: read own" on public.course_members
   for select to authenticated using (user_id = auth.uid());
 
--- modules
 drop policy if exists "modules: professors manage" on public.modules;
 create policy "modules: professors manage" on public.modules
   for all to authenticated
@@ -426,7 +383,6 @@ create policy "modules: students read published" on public.modules
     and public.is_course_active(course_id)
   );
 
--- materials
 drop policy if exists "materials: professors manage" on public.materials;
 create policy "materials: professors manage" on public.materials
   for all to authenticated
@@ -442,7 +398,6 @@ create policy "materials: students read published" on public.materials
     and public.is_course_active(course_id)
   );
 
--- announcements
 drop policy if exists "announcements: professors manage" on public.announcements;
 create policy "announcements: professors manage" on public.announcements
   for all to authenticated
@@ -458,7 +413,6 @@ create policy "announcements: students read published" on public.announcements
     and public.is_course_active(course_id)
   );
 
--- read_receipts: each user manages only their own, only for announcements they can read
 drop policy if exists "read_receipts: read own" on public.read_receipts;
 create policy "read_receipts: read own" on public.read_receipts
   for select to authenticated
@@ -474,11 +428,6 @@ create policy "read_receipts: delete own" on public.read_receipts
   for delete to authenticated
   using (user_id = auth.uid() and public.can_read_announcement(announcement_id));
 
--- ---------------------------------------------------------------------
--- 8. Storage: private bucket `course-materials`
---    Object path: <course_id>/<module_id>/<material_id>/<sanitised file name>
--- ---------------------------------------------------------------------
--- Make sure the bucket stays private and enforces the 20 MB limit.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'course-materials', 'course-materials', false, 20971520,
@@ -511,8 +460,6 @@ create policy "course-materials: professors delete" on storage.objects
     and public.is_course_professor(public.storage_course_id(name))
   );
 
--- Reads (including creating signed URLs): professors of the course, or members
--- reading an object that belongs to a published module. Drafts stay hidden from students.
 drop policy if exists "course-materials: authorised read" on storage.objects;
 create policy "course-materials: authorised read" on storage.objects
   for select to authenticated
@@ -523,5 +470,3 @@ create policy "course-materials: authorised read" on storage.objects
       or public.can_read_material_object(name)
     )
   );
-
--- No UPDATE policy: stored objects cannot be overwritten. No anon policies: no public access.

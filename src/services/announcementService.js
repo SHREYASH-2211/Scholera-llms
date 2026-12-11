@@ -23,10 +23,6 @@ export async function fetchReadAnnouncementIds(userId) {
   return rows.map((row) => row.announcement_id)
 }
 
-/**
- * Creates or updates an announcement. Publishing is a single write, so a failure leaves
- * the previous draft untouched and the form contents can simply be retried.
- */
 export async function saveAnnouncement({ id, courseId, title, body, moduleId, publish = false }) {
   const fields = {
     title: title.trim(),

@@ -5,16 +5,6 @@ import { pluralise } from '../lib/format'
 const BATCH_DELAY_MS = 800
 const NOTICE_LIFETIME_MS = 9000
 
-/**
- * Subscribes (as the signed-in user) to changes in the course and refreshes the shared
- * course data silently. Authorisation is not done here: Supabase Realtime evaluates the
- * user's RLS policies, so students never receive drafts.
- *
- * - Events are batched, so a professor uploading ten files causes one refresh and one notice.
- * - The subscription is removed on unmount or when the user/role changes.
- * - Unpublishing hides a row from students and RLS sends them no event, so the data is
- *   also refreshed when the tab becomes visible again.
- */
 export default function useRealtimeCourse({ enabled, userId, isStudent, courseId, announcementIds, reload }) {
   const [notices, setNotices] = useState([])
   const pendingEvents = useRef([])
@@ -72,7 +62,7 @@ export default function useRealtimeCourse({ enabled, userId, isStudent, courseId
     for (const table of ['modules', 'materials', 'announcements']) {
       channel.on('postgres_changes', { event: '*', schema: 'public', table, filter: `course_id=eq.${courseId}` }, handleChange)
     }
-    // The student's own read receipts, so unread counts stay right across tabs and devices.
+
     channel.on('postgres_changes', { event: '*', schema: 'public', table: 'read_receipts', filter: `user_id=eq.${userId}` }, handleChange)
     channel.subscribe()
 

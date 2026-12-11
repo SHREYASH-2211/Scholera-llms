@@ -10,7 +10,7 @@ import { formatDate, pluralise } from '../../lib/format'
 
 export default function ProfessorAnnouncementsView() {
   const { course, announcements, modules, accountCounts, reload } = useCourse()
-  const [session, setSession] = useState(null) // { key, id }
+  const [session, setSession] = useState(null)
   const [listFilter, setListFilter] = useState('all')
   const [pendingSession, setPendingSession] = useState(null)
   const isEditorDirty = useRef(false)

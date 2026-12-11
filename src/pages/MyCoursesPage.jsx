@@ -95,7 +95,7 @@ export default function MyCoursesPage() {
   const [codes, setCodes] = useState({})
   const [codeMessage, setCodeMessage] = useState('')
   const [courseFilter, setCourseFilter] = useState('')
-  const [archiveFilter, setArchiveFilter] = useState('all') // all | active | archived
+  const [archiveFilter, setArchiveFilter] = useState('all')
   const [archiveConfirm, setArchiveConfirm] = useState(null)
   const [archiveBusy, setArchiveBusy] = useState(false)
   const [archiveError, setArchiveError] = useState('')

@@ -1,5 +1,3 @@
--- Server-only delivery state for course email notifications.
--- Recipient addresses are read from profiles only while sending; they are not copied here.
 create table if not exists public.email_notification_deliveries (
   id            uuid primary key default gen_random_uuid(),
   event_key     text not null,

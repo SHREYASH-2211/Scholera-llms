@@ -30,7 +30,6 @@ export default function StudentAnnouncementsView() {
     return !needle || `${announcement.title} ${announcement.body}`.toLowerCase().includes(needle)
   })
 
-  /** Optimistic update, rolled back (with a message) if Supabase rejects the change. */
   const changeReadState = async (announcementIds, shouldBeRead) => {
     const previous = readAnnouncementIds
     const next = new Set(previous)

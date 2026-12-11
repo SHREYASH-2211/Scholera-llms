@@ -22,7 +22,6 @@ export function subscribeToAuthChanges(onChange) {
   return () => data.subscription.unsubscribe()
 }
 
-/** The role always comes from the database (profiles.role), never from the browser. */
 export async function fetchProfile(userId) {
   const { data, error } = await supabase
     .from('profiles')

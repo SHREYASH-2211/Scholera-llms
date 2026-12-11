@@ -5,7 +5,6 @@ import Banner from '../ui/Feedback'
 import { TextArea, TextField } from '../ui/FormFields'
 import { describeError } from '../../lib/format'
 
-/** Create (module = null) or edit a module. The dialog stays open with an error if saving fails. */
 export default function ModuleFormDialog({ module, defaultWeek, onClose, onSubmit }) {
   const isEditing = Boolean(module)
   const [title, setTitle] = useState(module?.title ?? '')

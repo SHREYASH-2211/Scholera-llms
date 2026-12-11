@@ -24,7 +24,7 @@ export default function ProfessorModuleCard({ module, materials, isExpanded, isC
   const handleFilesChosen = (event) => {
     const chosenFiles = event.target.files
     if (chosenFiles?.length) onAddFiles(module.id, chosenFiles)
-    event.target.value = '' // lets the same file be chosen again after a failure
+    event.target.value = ''
   }
 
   const handleDroppedFiles = (droppedFiles) => onAddFiles(module.id, droppedFiles)

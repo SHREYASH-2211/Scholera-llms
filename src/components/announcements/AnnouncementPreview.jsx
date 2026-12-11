@@ -1,7 +1,6 @@
 import { BookOpen } from 'lucide-react'
 import { formatDateTime } from '../../lib/format'
 
-/** Renders an announcement the way students see it. Used for the professor's preview. */
 export default function AnnouncementPreview({ courseCode, title, body, publishedAt, linkedModule }) {
   return (
     <article className="rounded border border-line bg-white p-4">

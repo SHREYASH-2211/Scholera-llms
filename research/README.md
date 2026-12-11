@@ -49,9 +49,14 @@ A useful follow-up hypothesis is to compare how much context a student loses whe
 
 Scholera's publish dialog can publish a module and create a linked announcement in one database transaction. The documentation reviewed here shows announcement tools separate from module/course-content management in Canvas and Blackboard, and Moodle's default course News/Announcements forum. That does **not** establish that the products lack direct links, nor that Scholera's combined workflow is unique. Hands-on comparison remains necessary before making either claim.
 
+## Screenshot-based first-person analysis
+
+A first-person comparison based on the desktop captures in `screenshot/` ([Canvas 1](../screenshot/Canvas%201.png), [Canvas 2](../screenshot/Canvas%202.png), [Moodle](../screenshot/Moodle.png), [Moodle 1](../screenshot/Moodle%201.png), [Moodle 2](../screenshot/Moodle%202.png), [Moodle 3](../screenshot/Moodle%203.png)), detailing how Scholera differs and what remains to be completed, is in [COMPETITOR_RESEARCH.md](./COMPETITOR_RESEARCH.md).
+
 ## Remaining evidence
 
-- Obtain Canvas and Blackboard test tenants or publicly accessible demo environments.
-- Capture and annotate equivalent student/instructor screens in each product.
-- Run the same reading-discovery and announcement-to-reading tasks across all three.
+- Obtain Blackboard Learn Ultra screenshots (and a live Canvas tenant if available).
+- Crop and annotate the raw captures in `screenshot/` (`Canvas 1.png`, `Canvas 2.png`, `Moodle.png`–`Moodle 3.png`).
+- Capture 390 px mobile views of Canvas and SPIT Moodle inside a course, plus Canvas student-side Announcements/Files.
+- Run the same reading-discovery and announcement-to-reading tasks across all three platforms.
 - Only record a common interaction problem if the same issue is observed independently in each product.

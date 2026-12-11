@@ -44,7 +44,6 @@ export default function StudentModulesView() {
     return counts
   }, [materials])
 
-  // Open the current week by default, or the module named in the link from an announcement.
   useEffect(() => {
     const linkedModuleId = searchParams.get('module')
     if (linkedModuleId) {

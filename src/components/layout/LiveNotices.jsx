@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Bell, X } from 'lucide-react'
 
-/** Subtle, non-blocking notices. They never take focus or cover the course content. */
 export default function LiveNotices({ notices, onDismiss }) {
   return (
     <div aria-live="polite" role="status" className="pointer-events-none fixed bottom-20 left-3 right-3 z-40 flex flex-col gap-2 sm:left-auto sm:w-80 lg:bottom-4 lg:right-4">
