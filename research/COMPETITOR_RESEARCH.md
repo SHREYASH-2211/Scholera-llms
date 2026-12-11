@@ -1,6 +1,6 @@
 # Competitor Research & Comparison (From My Point of View)
 
-I compared **Canvas LMS** and **Moodle** against the **Scholera** prototype I built for university **Modules** and **Announcements**. My evidence comes from two Canvas instructor walkthrough captures ([Canvas 1](../screenshot/Canvas%201.png), [Canvas 2](../screenshot/Canvas%202.png)) and four captures from my actual college Moodle portal at Sardar Patel Institute of Technology ([Moodle login](../screenshot/Moodle.png), [Moodle home](../screenshot/Moodle%201.png), [Moodle My Courses](../screenshot/Moodle%202.png), [Moodle course view](../screenshot/Moodle%203.png)), alongside the earlier [Moodle 5.3 mobile capture](./moodle-5.3-course-390.png).
+I compared **Canvas LMS**, **Moodle**, and **Blackboard Learn Ultra** against the **Scholera** prototype I built for university **Modules** and **Announcements**. My evidence comes from two Canvas instructor walkthrough captures ([Canvas 1](../screenshot/Canvas%201.png), [Canvas 2](../screenshot/Canvas%202.png)) and four captures from my actual college Moodle portal at Sardar Patel Institute of Technology ([Moodle login](../screenshot/Moodle.png), [Moodle home](../screenshot/Moodle%201.png), [Moodle My Courses](../screenshot/Moodle%202.png), [Moodle course view](../screenshot/Moodle%203.png)), alongside the earlier [Moodle 5.3 mobile capture](./moodle-5.3-course-390.png).
 
 ---
 
@@ -52,7 +52,23 @@ I compared **Canvas LMS** and **Moodle** against the **Scholera** prototype I bu
 
 ---
 
-## 2. How My Project (Scholera) Is Different from Canvas & Moodle
+### Blackboard Learn Ultra
+
+![Blackboard Ultra mobile and desktop course views from Ulster University](../screenshot/Blackboard.png)
+
+*Figure 8. Ulster compares mobile and desktop course views. The mobile view puts the search icon beside Course Content and keeps Announcements in the course navigation. The desktop view shows the expandable content groups side by side with course staff and details.*
+
+![Blackboard Ultra course tools and an expanded Week 1 module](../screenshot/BlackBoard1.png)
+
+*Figure 9. The source annotations mark the Course tools and Course area. In the expanded Week 1 module, students can read the descriptions of Learn, Explore Further, and Investigate before opening a group. The Explore Further description mentions readings and resources.*
+
+- **What works:** The mobile search shortcut gives students a direct route when they remember the title. The short descriptions in Week 1 help students choose a group when they are browsing by purpose.
+- **Task-specific friction:** On the browsing route, a student who only remembers a topic may need to pick the correct week, then open a group such as Explore Further before seeing individual readings. The screen also offers search, so the screenshots establish a browsing trade-off rather than a search limitation.
+- **Evidence:** Student-facing examples from the [Ulster University Blackboard Ultra course interface guide](https://ulster.atlassian.net/wiki/spaces/SBS/pages/2571501569/Blackboard+Ultra+course+interface), captured from the documentation. I did not test an authenticated Blackboard course.
+
+---
+
+## 2. How Scholera Compares with Canvas, Moodle, and Blackboard
 
 | Area | Canvas (Observed) | Moodle at SPIT (Observed) | Scholera (What I Built) |
 |---|---|---|---|
@@ -65,13 +81,13 @@ I compared **Canvas LMS** and **Moodle** against the **Scholera** prototype I bu
 
 ### Finding One Reading Before Class
 
-A student with 20 minutes before class might remember the topic or file type without knowing which week contains the reading. The Canvas instructor capture shows items grouped under modules and a separate Files destination. The SPIT Moodle capture shows resources grouped under course sections. [Blackboard Learn Ultra documentation](./README.md#blackboard-learn-ultra) describes course-content title search that can open a match directly, giving students a shortcut past folder browsing.
+A student with 20 minutes before class might remember the topic or file type without knowing which week contains the reading. The Canvas instructor capture shows items grouped under modules and a separate Files destination. The SPIT Moodle capture shows resources grouped under course sections. In the Blackboard Week 1 capture, an expanded module still contains nested groups such as Explore Further. [Blackboard Learn Ultra documentation](./README.md#blackboard-learn-ultra) describes course-content title search that can open a match directly, giving students a shortcut past folder browsing.
 
 In Scholera, I put search at the top of Modules. It matches filenames, module topics, and week numbers across the course. Students can filter to PDFs, open a matching file directly, or use the current-week shortcut and Recently added list when they have less information. Each result shows its week and module, so students keep the context of the reading. A linked announcement also offers **View materials · Week N**, which opens and expands the relevant module. [Student Modules](../src/components/modules/StudentModulesView.jsx) · [Student Announcements](../src/components/announcements/StudentAnnouncementsView.jsx)
 
 **Design decision:** A student should be able to find a reading without knowing where the professor filed it. This is a design rationale. The current screenshots and documentation leave the shared usability finding open. To verify it, try finding the same reading with partial information in all three products and record which search and browsing shortcuts are available.
 
-**Potential extra credit:** Scholera lets the professor publish next week's module and post a linked announcement from the same dialog. This removes a separate composing and linking step. The Canvas screenshot shows a separate **New Announcement** action. Whether all three competitors offer an equivalent combined workflow remains open. [Publish dialog](../src/components/modules/PublishModuleDialog.jsx) · [Evidence notes](./README.md#scholera-comparison)
+**Potential extra credit:** Scholera lets the professor publish next week's module and post a linked announcement from the same dialog. This removes a separate composing and linking step. The Canvas screenshot shows a separate **New Announcement** action. The Blackboard captures show student navigation. They leave the equivalent professor workflow unverified, so the three-platform extra-credit comparison remains open. [Publish dialog](../src/components/modules/PublishModuleDialog.jsx) · [Evidence notes](./README.md#scholera-comparison)
 
 ### What I Intentionally Stole
 1. **From Canvas:** Clear **Draft vs. Published** visibility right on each module row (`Draft` dashed badge + amber border + `Hidden from students` vs. `Published` check badge) and bulk `Expand all` / `Collapse all` controls.
@@ -87,10 +103,9 @@ In Scholera, I put search at the top of Modules. It matches filenames, module to
 ## 3. What Is Left (Honest Gaps in My Research & Project)
 
 ### A. What Is Left in the Research
-1. **Blackboard Learn Ultra screenshots:** The assignment brief asks for annotated screenshots of **Canvas, Moodle, and Blackboard**. I currently have real captures for Moodle and walkthrough captures for Canvas, but **zero Blackboard screenshots** (still documentation-only in [research/README.md](./README.md)).
-2. **Annotated versions of the new `screenshot/` files:** `Canvas 1.png`, `Canvas 2.png`, and `Moodle.png`–`Moodle 3.png` are currently raw browser screenshots (and the Canvas ones still show the Brave/YouTube frame around them). I still need to crop and annotate them with callouts tying each problem to a specific user task for the 1–2 page research deliverable.
-3. **Mobile-width (390 px) captures of Canvas and SPIT Moodle:** All 6 new screenshots in `screenshot/` are desktop captures. I have a 390 px capture of Moodle 5.3 (`moodle-5.3-course-390.png`), but not yet a phone-width capture of Canvas Modules/Announcements or SPIT Moodle inside a course.
-4. **Canvas Student-side & Announcements screenshots:** `Canvas 1.png` and `Canvas 2.png` show the instructor dashboard and Modules; I have not yet captured how Canvas renders Announcements and Files to a student.
+1. **Annotated versions of the new `screenshot/` files:** `Canvas 1.png`, `Canvas 2.png`, and `Moodle.png`–`Moodle 3.png` are currently raw browser screenshots (and the Canvas ones still show the Brave/YouTube frame around them). I still need to crop and annotate them with callouts tying each problem to a specific user task for the 1–2 page research deliverable.
+2. **Mobile-width (390 px) captures of Canvas and SPIT Moodle:** All 6 new screenshots in `screenshot/` are desktop captures. I have a 390 px capture of Moodle 5.3 (`moodle-5.3-course-390.png`), but not yet a phone-width capture of Canvas Modules/Announcements or SPIT Moodle inside a course.
+3. **Canvas Student-side & Announcements screenshots:** `Canvas 1.png` and `Canvas 2.png` show the instructor dashboard and Modules; I have not yet captured how Canvas renders Announcements and Files to a student.
 
 ### B. What Is Left / Intentionally Cut in Scholera
 1. **Per-item publish/unpublish inside a module:** Canvas lets professors publish or unpublish individual items inside a published module (`Canvas 2.png` checkmarks per quiz). In Scholera, publishing/unpublishing works at the **module** level (individual files uploaded to a published module become visible immediately; draft modules keep all files hidden).

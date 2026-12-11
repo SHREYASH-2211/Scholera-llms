@@ -36,7 +36,7 @@ The comparable tasks are:
 - **Tasks documented:** Student guidance describes searching course-content titles and opening a matching item, and accessing announcements through a separate course navigation tab. Instructor guidance describes announcement drafts, posting, scheduling, search, and read/unread states. Content visibility can be set to visible, hidden, or controlled by release conditions.
 - **Useful pattern:** Course-content title search opens a matching item directly, which can reduce repeated traversal through folders or learning modules when a student already knows the reading's title. The announcement page also exposes status and search controls.
 - **Potential issue:** None established from documentation alone.
-- **Screenshot:** Not captured. No Blackboard test environment was available.
+- **Screenshots:** [Mobile and desktop course views](../screenshot/Blackboard.png) and [expanded Week 1 module](../screenshot/BlackBoard1.png), captured from the [Ulster University course interface guide](https://ulster.atlassian.net/wiki/spaces/SBS/pages/2571501569/Blackboard+Ultra+course+interface). These show the Course Content search icon, the Announcements tab, and nested groups under a weekly module. See the [figure captions](./COMPETITOR_RESEARCH.md#blackboard-learn-ultra) for the task comparison.
 - **Sources:** [Navigate inside a course (Anthology)](https://help.anthology.com/blackboard/student/en/getting-started/navigate-inside-a-course.html) (updated 21 Nov 2026); [Announcements (Anthology)](https://help.anthology.com/blackboard/instructor/en/interact-with-students/announcements.html) (updated 21 Nov 2026); [Content release conditions (Anthology)](https://help.anthology.com/blackboard/instructor/en/course-and-content-management/content-release-conditions.html) (updated 21 Nov 2026).
 
 ## Cross-platform interaction problem
@@ -55,7 +55,7 @@ A first-person comparison based on the desktop captures in `screenshot/` ([Canva
 
 ## Remaining evidence
 
-- Obtain Blackboard Learn Ultra screenshots (and a live Canvas tenant if available).
+- Annotate the Canvas evidence. If a live Canvas or Blackboard course is available, use it to verify the same student reading task.
 - Crop and annotate the raw captures in `screenshot/` (`Canvas 1.png`, `Canvas 2.png`, `Moodle.png`–`Moodle 3.png`).
 - Capture 390 px mobile views of Canvas and SPIT Moodle inside a course, plus Canvas student-side Announcements/Files.
 - Run the same reading-discovery and announcement-to-reading tasks across all three platforms.
