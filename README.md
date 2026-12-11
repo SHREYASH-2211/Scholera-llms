@@ -170,7 +170,7 @@ The priority scenario is a student finding one reading on a phone 20 minutes bef
 
 ## 7. Intentional scope reductions
 
-- No grading, attendance, chat, AI features, payments, push/SMS notifications, or public registration.
+- No grading, attendance, chat, payments, push/SMS notifications, or public registration.
 - The DBMS course's 200-student figure is a demonstration value stored in `courses.demo_enrollment_count`; it is not the recipient count. Email recipients are actual enrolled student accounts with email addresses. New courses use actual enrollment counts.
 - No module reordering, no folders inside modules, no drag-to-reorder, no file versioning, no editing of a published announcement's text.
 - No automated browser/integration test suite is included; verification is described below.
@@ -223,6 +223,6 @@ Nothing else is mocked: authentication, data, files and real-time updates all us
 8. Configure SMTP with a verified sender and test delivery to a real test student. Confirm only enrolled students receive module/announcement emails, PDFs in published modules send one email, draft uploads do not, and failed deliveries can be retried without resending successful recipients.
 9. Exercise an empty course, no search results, empty announcements and mobile layouts at 390 px, especially Student Modules search, filters, filenames and file actions.
 
-## 13. AI use and research
+## 13. Research evidence
 
-AI assistance was used to inspect and extend the existing source, prepare the multi-course migration and client workflows, update documentation, and identify validation gaps. Competitor desk research cites official product documentation; one Moodle demo screenshot was captured and annotated. No Canvas/Blackboard hands-on observations, comparative usability sessions, or shared interaction problem are claimed. Remaining evidence collection is in [research/README.md](research/README.md).
+Competitor desk research cites official product documentation; one Moodle demo screenshot was captured and annotated. No Canvas/Blackboard hands-on observations, comparative usability sessions, or shared interaction problem are claimed. Remaining evidence collection is in [research/README.md](research/README.md).
